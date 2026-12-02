@@ -29,34 +29,135 @@ export const SERVICE_CATEGORIES: ServiceCategoryMeta[] = [
 
 export const CORE_SERVICES: ServiceItem[] = [
   {
+    id: "ecommerce",
+    slug: "ecommerce-solutions",
+    category: "it-solutions",
+    title: "E-Commerce Solutions",
+    shortTitle: "E-Commerce",
+    eyebrow: "DIGITAL COMMERCE",
+    headline: "High-Converting Online Storefronts",
+    heroSubheadline:
+      "We craft fast, trustworthy online stores combining intuitive product discovery, local and global payment gateways, real-time stock control, and conversion-tuned checkout flows.",
+    description:
+      "We build secure and scalable online stores with payment gateway integration, product management, and optimized performance to maximize conversions and sales.",
+    image: "/images/services/ecommerce.jpg",
+    highlights: [
+      "Seamless checkout & payment gateway integration",
+      "Real-time inventory, order & catalog management",
+      "Mobile-first storefront speed built for conversions",
+    ],
+    deliverables: [
+      "Custom responsive storefront & variant catalog engine",
+      "Secure local & international payment gateway integration",
+      "Order tracking, courier & inventory admin console",
+      "Structured product SEO & conversion event tracking",
+    ],
+    techTags: ["Next.js", "React", "Stripe / PayHere", "PostgreSQL", "Tailwind CSS"],
+    biggerPictureEyebrow: "THE BIGGER PICTURE",
+    biggerPictureTitle: "Turning First-Time Browsers Into Repeat Buyers",
+    biggerPictureBody:
+      "Slow pages and confusing checkouts quietly drain revenue. We pair high-speed storefront architecture with frictionless mobile product discovery and streamlined back-office fulfillment - so shoppers buy with confidence in seconds while your staff manages orders, promotions, and stock effortlessly.",
+    offeringsTitle: "What We Build",
+    offerings: [
+      {
+        title: "Conversion-Focused Storefronts",
+        summary:
+          "Crisp product showcases with smart search, attribute filters, quick-view drawers, and sub-second page navigation.",
+        points: [
+          "Mobile-thumb-friendly cart drawers and sticky CTAs",
+          "Size/color variants, bundles, promo codes & flash deals",
+          "Rich product media galleries engineered for fast loading",
+        ],
+      },
+      {
+        title: "Payments & Checkout Reliability",
+        summary:
+          "Trusted multi-currency and local payment integrations designed to minimize cart abandonment at the final step.",
+        points: [
+          "Guest checkout plus returning customer address books",
+          "Card, bank transfer & regional wallet gateway integrations",
+          "Automated order confirmations via email & WhatsApp/SMS",
+        ],
+      },
+      {
+        title: "Inventory & Fulfillment Portal",
+        summary:
+          "A unified merchant dashboard to update SKUs, adjust stock counts, print packing slips, and track delivery status.",
+        points: [
+          "Live inventory locking to prevent overselling drops",
+          "Tiered shipping rules by region, weight, or cart value",
+          "Bulk catalog updates & low-stock alerts",
+        ],
+      },
+      {
+        title: "Organic Discovery & Analytics",
+        summary:
+          "Clean technical SEO and pixel/funnel tracking built right into every product and category page.",
+        points: [
+          "Structured product schema markup & canonical URLs",
+          "Add-to-cart and checkout drop-off analytics events",
+          "Landing page templates tailored for seasonal campaigns",
+        ],
+      },
+    ],
+    advantages: [
+      {
+        title: "Sub-Second Speed",
+        description:
+          "Optimized storefront rendering boosts both Google search rankings and mobile shopper conversion rates.",
+      },
+      {
+        title: "Secure Transactions",
+        description:
+          "PCI-compliant payment handoffs and server-side order verification protect both customers and revenue.",
+      },
+      {
+        title: "Easy Merchant Control",
+        description:
+          "Non-technical team members can launch products, banners, and discount codes without developer help.",
+      },
+      {
+        title: "Omnichannel Ready",
+        description:
+          "Ready to connect directly with ERP stock ledgers, CRM lists, and social ad product feeds.",
+      },
+    ],
+    relatedPortfolioSlugs: [
+      "rkf-distributors",
+      "magnify-creations",
+      "eva-glowing-skin",
+    ],
+    diagramType: "ecommerce",
+  },
+  {
     id: "website-dev",
     slug: "website-development",
     category: "it-solutions",
     title: "Website Development",
     shortTitle: "Web Dev",
-    eyebrow: "CUSTOM WEB PLATFORMS",
-    headline: "Fast, Responsive Websites Built for Growth",
+    eyebrow: "WEB PLATFORMS & SYSTEMS",
+    headline: "Fast Websites, Custom Web Apps & Portals",
     heroSubheadline:
-      "From conversion-focused corporate websites and WordPress solutions to high-performance custom React & Next.js platforms, we build fast, accessible web experiences that engage visitors and convert.",
+      "From conversion-focused corporate websites and WordPress builds to custom React & Next.js web applications, relational databases, and API integrations, we engineer scalable web platforms built for speed, security, and business growth.",
     description:
-      "Fast, responsive websites that build trust, engage visitors and drive real business growth with modern design and speed.",
+      "Fast, responsive websites, custom web portals, and scalable APIs engineered for performance, security, and business growth.",
     image: "/images/services/mobile-web.jpg",
     highlights: [
-      "High-performance responsive websites tailored for business growth",
-      "WordPress, Elementor, and custom Next.js architectures",
-      "Conversion-optimized landing pages and fast load speeds",
+      "High-performance responsive websites & WordPress / CMS builds",
+      "Custom web applications, portals, dashboards & API integrations",
+      "Relational databases, role-based auth & Core Web Vitals speed",
     ],
     deliverables: [
-      "Custom responsive website architecture & development",
+      "Custom responsive website & web application architecture",
       "WordPress / Headless CMS content management integration",
-      "Core Web Vitals & technical SEO optimization",
-      "Contact forms, WhatsApp integrations & analytics setup",
+      "Relational database modeling with PostgreSQL & Supabase",
+      "REST API integrations, webhooks, auth (RBAC) & technical SEO",
     ],
-    techTags: ["WordPress", "Elementor", "React", "Next.js", "Tailwind CSS", "TypeScript"],
+    techTags: ["Next.js", "React", "Node.js", "TypeScript", "PostgreSQL", "Supabase", "WordPress"],
     biggerPictureEyebrow: "THE BIGGER PICTURE",
-    biggerPictureTitle: "Websites Engineered to Convert Visitors Into Customers",
+    biggerPictureTitle: "Unifying Brand Websites, Data & Daily Operations",
     biggerPictureBody:
-      "A great website is your company's strongest digital ambassador. We blend clean layout hierarchy, lightning-fast performance, and accessible responsive design to ensure your audience finds information effortlessly and takes action with complete confidence.",
+      "Your website should do more than look polished - it should perform like dependable software. We unite responsive front-end craftsmanship, lightning-fast page speeds, clean CMS publishing, secure relational databases, and automated API workflows into one cohesive web platform that converts visitors and scales effortlessly.",
     offeringsTitle: "What We Build",
     offerings: [
       {
@@ -65,8 +166,18 @@ export const CORE_SERVICES: ServiceItem[] = [
           "Clean, accessible interfaces built for instant responsiveness, search discoverability, and clear user journeys across every screen.",
         points: [
           "Next.js & React web platforms with server-side rendering",
-          "Mobile-first layouts with accessible typography",
-          "Fast page transitions and smooth micro-interactions",
+          "Mobile-first layouts tuned for Google Core Web Vitals & SEO",
+          "High-converting landing pages, forms & WhatsApp integrations",
+        ],
+      },
+      {
+        title: "Full-Stack Web Apps & Databases",
+        summary:
+          "Secure server-side logic, relational database modeling, and modular APIs powering customer portals, bookings, and admin dashboards.",
+        points: [
+          "PostgreSQL & Supabase data modeling with strict validation",
+          "Role-based access control (RBAC) for staff, clients & admins",
+          "Interactive dashboards, tables, search, filtering & exports",
         ],
       },
       {
@@ -80,23 +191,13 @@ export const CORE_SERVICES: ServiceItem[] = [
         ],
       },
       {
-        title: "High-Converting Landing Pages",
+        title: "API Integrations & Automated Workflows",
         summary:
-          "Targeted promotional and campaign landing pages designed to drive inquiries, demo bookings, and sales conversions.",
+          "Reliable payment bridges, partner webhooks, and background processing that handle automation cleanly without blocking users.",
         points: [
-          "Lead capture forms and 1-click WhatsApp deep links",
-          "Clear call-to-action hierarchies and social proof blocks",
-          "A/B test ready structure for campaign traffic",
-        ],
-      },
-      {
-        title: "Speed & Technical SEO",
-        summary:
-          "Fine-tuned Core Web Vitals, semantic markup, and metadata architecture to rank higher on search engines.",
-        points: [
-          "Sub-second page loads tuned for Google Core Web Vitals",
-          "Semantic HTML5 and structured JSON-LD schema",
-          "Compressed image pipelines and clean bundle sizing",
+          "Secure REST API endpoints with rate limiting & webhooks",
+          "Payment gateway integration & third-party service bridges",
+          "Scheduled background tasks, notifications & cloud asset pipelines",
         ],
       },
     ],
@@ -104,130 +205,31 @@ export const CORE_SERVICES: ServiceItem[] = [
       {
         title: "Performance-First Speed",
         description:
-          "Optimized bundles and edge caching keep your site responsive on every mobile and desktop connection.",
+          "Optimized bundles, typed TypeScript architecture, and edge caching keep your site responsive on every device.",
       },
       {
-        title: "Effortless Content Handover",
+        title: "Strict Data Protection",
         description:
-          "We provide straightforward CMS controls and walkthrough documentation so your team can publish updates smoothly.",
+          "Encrypted transport, scoped user roles, and parameterized queries protect company and customer records.",
       },
       {
-        title: "Built for Conversion",
+        title: "Effortless Content & Portal Control",
         description:
-          "Strategic layout choices and prominent touchpoints guide visitors directly toward inquiries and sales.",
+          "Intuitive CMS tools and custom admin dashboards empower your team to manage pages and operations smoothly.",
       },
       {
-        title: "Dedicated SLA Support",
+        title: "Built to Scale & Supported",
         description:
-          "Ongoing maintenance, dependency updates, and security monitoring keep your website dependable.",
+          "Clean architectural boundaries, dependency updates, and security monitoring keep your web platform dependable.",
       },
     ],
     relatedPortfolioSlugs: [
+      "rkf-distributors",
       "magnify-creations",
       "templateza",
       "ceylon-thamizhachi",
     ],
     diagramType: "apps",
-  },
-  {
-    id: "fullstack-dev",
-    slug: "full-stack-development",
-    category: "it-solutions",
-    title: "Full-Stack Development",
-    shortTitle: "Full-Stack",
-    eyebrow: "SYSTEMS & BACK-END",
-    headline: "Scalable Applications & Digital Systems",
-    heroSubheadline:
-      "Engineered back-end architectures, secure relational databases, and interactive web portals built for business reliability, security, and long-term scalability.",
-    description:
-      "Scalable applications and digital systems engineered for performance, security, and seamless day-to-day business operations.",
-    image: "/images/services/saas.jpg",
-    highlights: [
-      "Scalable full-stack application architecture",
-      "Role-based authentication & data security",
-      "Custom client portals, dashboards & API webhooks",
-    ],
-    deliverables: [
-      "Full-stack web application & portal development",
-      "Relational database modeling with PostgreSQL & Supabase",
-      "REST & GraphQL API design with third-party webhooks",
-      "Role-based access control (RBAC) & user account portals",
-    ],
-    techTags: ["Next.js", "Node.js", "Supabase", "PostgreSQL", "Prisma", "TypeScript"],
-    biggerPictureEyebrow: "THE BIGGER PICTURE",
-    biggerPictureTitle: "Unifying Data, Logic & Business Workflows",
-    biggerPictureBody:
-      "Modern businesses require software that connects user interfaces with resilient back-end foundations. We architect full-stack platforms where data integrity, user permissions, and background automation work together flawlessly so your operations run without bottlenecks.",
-    offeringsTitle: "What We Build",
-    offerings: [
-      {
-        title: "Back-End & Database Architecture",
-        summary:
-          "Secure server-side logic, relational database modeling, and modular APIs powering portals, bookings, and customer dashboards.",
-        points: [
-          "PostgreSQL & Supabase data modeling with strict validation",
-          "High-performance Node.js & Next.js server actions",
-          "Automated database migrations and secure backups",
-        ],
-      },
-      {
-        title: "Client Portals & Admin Dashboards",
-        summary:
-          "High-clarity product interfaces that transform complex datasets into actionable insights and effortless daily tasks.",
-        points: [
-          "Role-based permissions for staff, clients, and admins",
-          "Interactive data tables with search, filtering, and exports",
-          "Clean user onboarding and activity audit logs",
-        ],
-      },
-      {
-        title: "API Integration & Webhooks",
-        summary:
-          "Asynchronous workers and partner-facing webhooks that handle heavy automation cleanly without blocking users.",
-        points: [
-          "Secure REST API endpoints with rate limiting",
-          "Payment gateway integration (Stripe, local payment processors)",
-          "Third-party service bridges and automated notifications",
-        ],
-      },
-      {
-        title: "Automated Workflows & Jobs",
-        summary:
-          "Reliable background processing, queued tasks, and event pipelines ensuring sub-second response times.",
-        points: [
-          "Scheduled background tasks and batch email queues",
-          "File upload pipelines and cloud asset optimization",
-          "Real-time updates via WebSockets and event triggers",
-        ],
-      },
-    ],
-    advantages: [
-      {
-        title: "Rock-Solid Architecture",
-        description:
-          "Typed TypeScript across front and back ensures minimal runtime bugs and predictable code maintenance.",
-      },
-      {
-        title: "Strict Data Protection",
-        description:
-          "Encrypted transport, scoped user roles, and parameterized queries protect company records.",
-      },
-      {
-        title: "Built to Scale",
-        description:
-          "Clean architectural boundaries let you expand features and handle higher traffic without rewrites.",
-      },
-      {
-        title: "Rapid Development Velocity",
-        description:
-          "Modern full-stack frameworks deliver working software faster with dependable release cycles.",
-      },
-    ],
-    relatedPortfolioSlugs: [
-      "templateza",
-      "rkf-distributors",
-    ],
-    diagramType: "saas",
   },
   {
     id: "mobile-apps",
@@ -238,7 +240,7 @@ export const CORE_SERVICES: ServiceItem[] = [
     eyebrow: "IOS & ANDROID APPS",
     headline: "User-Friendly Mobile Experiences That Scale",
     heroSubheadline:
-      "We design and engineer high-performance cross-platform iOS and Android mobile apps from unified codebases—tailored for touch, smooth 60fps animations, and offline reliability.",
+      "We design and engineer high-performance cross-platform iOS and Android mobile apps from unified codebases - tailored for touch, smooth 60fps animations, and offline reliability.",
     description:
       "User-friendly mobile experiences designed to delight customers and accelerate your product adoption across iOS and Android.",
     image: "/images/services/mobile-web.jpg",
@@ -330,106 +332,6 @@ export const CORE_SERVICES: ServiceItem[] = [
     diagramType: "apps",
   },
   {
-    id: "mobile-web",
-    slug: "mobile-web-applications",
-    category: "it-solutions",
-    title: "Mobile & Web Applications",
-    shortTitle: "Web & Mobile",
-    eyebrow: "CUSTOM ENGINEERING",
-    headline: "Fast, Scalable Web & Mobile Experiences",
-    heroSubheadline:
-      "From responsive web platforms and full-stack business portals to cross-platform iOS and Android apps, we architect fast, maintainable software built around real user workflows.",
-    description:
-      "We build fast, scalable websites and mobile apps tailored to your business, ensuring smooth user experience, cross-platform compatibility, and secure performance.",
-    image: "/images/services/mobile-web.jpg",
-    highlights: [
-      "Responsive web platforms engineered for speed",
-      "Cross-platform iOS and Android mobile apps",
-      "Clean, security-hardened API integrations",
-    ],
-    deliverables: [
-      "Full-stack web application architecture",
-      "Cross-platform mobile app builds (iOS & Android)",
-      "Secure REST & GraphQL API integration",
-      "Core Web Vitals & SEO speed optimization",
-    ],
-    techTags: ["Next.js", "React", "TypeScript", "Flutter", "Node.js", "PostgreSQL"],
-    biggerPictureEyebrow: "THE BIGGER PICTURE",
-    biggerPictureTitle: "Connecting Interface, Logic & Daily Operations",
-    biggerPictureBody:
-      "Great applications go far beyond surface screens. At Neon Labz, we unite responsive front-end craftsmanship, dependable back-end APIs, and cross-platform mobile reliability into a cohesive system—so your customers get effortless speed while your team gains clean, scalable infrastructure that grows without rewrites.",
-    offeringsTitle: "What We Build",
-    offerings: [
-      {
-        title: "Front-End & Web Platforms",
-        summary:
-          "Clean, accessible interfaces built for instant responsiveness, search discoverability, and clear user journeys across every screen.",
-        points: [
-          "Server-rendered Next.js websites & custom React web apps",
-          "Mobile-first responsive layouts with accessibility compliance",
-          "Intuitive state management & rapid page transitions",
-        ],
-      },
-      {
-        title: "Back-End & Full-Stack Systems",
-        summary:
-          "Secure server-side logic, relational database modeling, and modular APIs powering portals, bookings, and customer dashboards.",
-        points: [
-          "Role-based user accounts & authentication security",
-          "Structured databases with automated validation & auditing",
-          "Custom admin portals & third-party payment/webhook bridges",
-        ],
-      },
-      {
-        title: "Cross-Platform Mobile Apps",
-        summary:
-          "Fluid iOS and Android mobile experiences engineered from unified codebases for faster launches and consistent performance.",
-        points: [
-          "Offline-aware local sync & push notification workflows",
-          "Smooth 60fps gestures tailored for touch navigation",
-          "App Store & Google Play deployment readiness",
-        ],
-      },
-      {
-        title: "Content & Handover Control",
-        summary:
-          "Manageable publishing workflows and clean technical documentation so internal teams can update key pages effortlessly.",
-        points: [
-          "Flexible CMS integrations & structured content models",
-          "Clear training, technical handoff, and post-launch support",
-          "Continuous uptime and dependency monitoring",
-        ],
-      },
-    ],
-    advantages: [
-      {
-        title: "Performance-First Speed",
-        description:
-          "Lean bundles, edge caching, and tuned database queries keep interactions crisp even on cellular networks.",
-      },
-      {
-        title: "Security Hardened",
-        description:
-          "Strict input validation, encrypted transport, and scoped permissions protect sensitive user and company data.",
-      },
-      {
-        title: "Built to Evolve",
-        description:
-          "Modular TypeScript components and typed API contracts let you add new features smoothly as your roadmap expands.",
-      },
-      {
-        title: "Single-Team Accountability",
-        description:
-          "Designers, web engineers, mobile builders, and QA specialists collaborate directly without agency silos.",
-      },
-    ],
-    relatedPortfolioSlugs: [
-      "magnify-creations",
-      "ceylon-thamizhachi",
-    ],
-    diagramType: "apps",
-  },
-  {
     id: "saas",
     slug: "saas-solutions",
     category: "it-solutions",
@@ -457,7 +359,7 @@ export const CORE_SERVICES: ServiceItem[] = [
     biggerPictureEyebrow: "THE BIGGER PICTURE",
     biggerPictureTitle: "From Early Validation to Enterprise Multi-Tenancy",
     biggerPictureBody:
-      "Sustainable SaaS products balance fast market validation with rock-solid underlying data boundaries. We architect platforms where onboarding a tenth or ten-thousandth customer feels seamless—combining clean subscription billing, granular team roles, and reliable background processing from day one.",
+      "Sustainable SaaS products balance fast market validation with rock-solid underlying data boundaries. We architect platforms where onboarding a tenth or ten-thousandth customer feels seamless - combining clean subscription billing, granular team roles, and reliable background processing from day one.",
     offeringsTitle: "What We Build",
     offerings: [
       {
@@ -557,7 +459,7 @@ export const CORE_SERVICES: ServiceItem[] = [
     biggerPictureEyebrow: "THE BIGGER PICTURE",
     biggerPictureTitle: "Unified Data Across Sales, Stock & Leadership",
     biggerPictureBody:
-      "Off-the-shelf software often forces growing companies into rigid workarounds or runaway per-seat fees. We design bespoke internal software around your exact approvals, pricing rules, and reporting hierarchies—connecting departments in real time and turning scattered updates into instant operational clarity.",
+      "Off-the-shelf software often forces growing companies into rigid workarounds or runaway per-seat fees. We design bespoke internal software around your exact approvals, pricing rules, and reporting hierarchies - connecting departments in real time and turning scattered updates into instant operational clarity.",
     offeringsTitle: "What We Build",
     offerings: [
       {
@@ -710,7 +612,7 @@ export const CORE_SERVICES: ServiceItem[] = [
       {
         title: "Verified Backups",
         description:
-          "We do not just enable backups—we verify restoration reliability so business continuity stays protected.",
+          "We do not just enable backups - we verify restoration reliability so business continuity stays protected.",
       },
       {
         title: "Cost-Aware Scaling",
@@ -728,106 +630,6 @@ export const CORE_SERVICES: ServiceItem[] = [
       "ceylon-thamizhachi",
     ],
     diagramType: "cloud",
-  },
-  {
-    id: "ecommerce",
-    slug: "ecommerce-solutions",
-    category: "it-solutions",
-    title: "E-Commerce Solutions",
-    shortTitle: "E-Commerce",
-    eyebrow: "DIGITAL COMMERCE",
-    headline: "High-Converting Online Storefronts",
-    heroSubheadline:
-      "We craft fast, trustworthy online stores combining intuitive product discovery, local and global payment gateways, real-time stock control, and conversion-tuned checkout flows.",
-    description:
-      "We build secure and scalable online stores with payment gateway integration, product management, and optimized performance to maximize conversions and sales.",
-    image: "/images/services/ecommerce.jpg",
-    highlights: [
-      "Seamless checkout & payment gateway integration",
-      "Real-time inventory, order & catalog management",
-      "Mobile-first storefront speed built for conversions",
-    ],
-    deliverables: [
-      "Custom responsive storefront & variant catalog engine",
-      "Secure local & international payment gateway integration",
-      "Order tracking, courier & inventory admin console",
-      "Structured product SEO & conversion event tracking",
-    ],
-    techTags: ["Next.js", "React", "Stripe / PayHere", "PostgreSQL", "Tailwind CSS"],
-    biggerPictureEyebrow: "THE BIGGER PICTURE",
-    biggerPictureTitle: "Turning First-Time Browsers Into Repeat Buyers",
-    biggerPictureBody:
-      "Slow pages and confusing checkouts quietly drain revenue. We pair high-speed storefront architecture with frictionless mobile product discovery and streamlined back-office fulfillment—so shoppers buy with confidence in seconds while your staff manages orders, promotions, and stock effortlessly.",
-    offeringsTitle: "What We Build",
-    offerings: [
-      {
-        title: "Conversion-Focused Storefronts",
-        summary:
-          "Crisp product showcases with smart search, attribute filters, quick-view drawers, and sub-second page navigation.",
-        points: [
-          "Mobile-thumb-friendly cart drawers and sticky CTAs",
-          "Size/color variants, bundles, promo codes & flash deals",
-          "Rich product media galleries engineered for fast loading",
-        ],
-      },
-      {
-        title: "Payments & Checkout Reliability",
-        summary:
-          "Trusted multi-currency and local payment integrations designed to minimize cart abandonment at the final step.",
-        points: [
-          "Guest checkout plus returning customer address books",
-          "Card, bank transfer & regional wallet gateway integrations",
-          "Automated order confirmations via email & WhatsApp/SMS",
-        ],
-      },
-      {
-        title: "Inventory & Fulfillment Portal",
-        summary:
-          "A unified merchant dashboard to update SKUs, adjust stock counts, print packing slips, and track delivery status.",
-        points: [
-          "Live inventory locking to prevent overselling drops",
-          "Tiered shipping rules by region, weight, or cart value",
-          "Bulk catalog updates & low-stock alerts",
-        ],
-      },
-      {
-        title: "Organic Discovery & Analytics",
-        summary:
-          "Clean technical SEO and pixel/funnel tracking built right into every product and category page.",
-        points: [
-          "Structured product schema markup & canonical URLs",
-          "Add-to-cart and checkout drop-off analytics events",
-          "Landing page templates tailored for seasonal campaigns",
-        ],
-      },
-    ],
-    advantages: [
-      {
-        title: "Sub-Second Speed",
-        description:
-          "Optimized storefront rendering boosts both Google search rankings and mobile shopper conversion rates.",
-      },
-      {
-        title: "Secure Transactions",
-        description:
-          "PCI-compliant payment handoffs and server-side order verification protect both customers and revenue.",
-      },
-      {
-        title: "Easy Merchant Control",
-        description:
-          "Non-technical team members can launch products, banners, and discount codes without developer help.",
-      },
-      {
-        title: "Omnichannel Ready",
-        description:
-          "Ready to connect directly with ERP stock ledgers, CRM lists, and social ad product feeds.",
-        },
-    ],
-    relatedPortfolioSlugs: [
-      "magnify-creations",
-      "eva-glowing-skin",
-    ],
-    diagramType: "ecommerce",
   },
   {
     id: "qa-testing",
@@ -857,7 +659,7 @@ export const CORE_SERVICES: ServiceItem[] = [
     biggerPictureEyebrow: "THE BIGGER PICTURE",
     biggerPictureTitle: "Confidence Before Every Deployment Hits Production",
     biggerPictureBody:
-      "Unchecked regressions cost far more after launch than during development. Our QA specialists embed right alongside product cycles—uncovering edge-case state failures, layout breaks on smaller viewports, and slow API endpoints early so every update goes live calmly.",
+      "Unchecked regressions cost far more after launch than during development. Our QA specialists embed right alongside product cycles - uncovering edge-case state failures, layout breaks on smaller viewports, and slow API endpoints early so every update goes live calmly.",
     offeringsTitle: "What We Verify",
     offerings: [
       {
@@ -1057,7 +859,7 @@ export const CORE_SERVICES: ServiceItem[] = [
     biggerPictureEyebrow: "THE BIGGER PICTURE",
     biggerPictureTitle: "Building an Unmistakable Presence That Commands Trust",
     biggerPictureBody:
-      "Your brand is more than a logo—it is the lasting emotional impression your company leaves across every customer touchpoint. We craft visual identities with timeless distinction so your business stands out effortlessly.",
+      "Your brand is more than a logo - it is the lasting emotional impression your company leaves across every customer touchpoint. We craft visual identities with timeless distinction so your business stands out effortlessly.",
     offeringsTitle: "What We Craft",
     offerings: [
       {
@@ -1157,7 +959,7 @@ export const CORE_SERVICES: ServiceItem[] = [
     biggerPictureEyebrow: "THE BIGGER PICTURE",
     biggerPictureTitle: "Clarity That Differentiates Your Brand & Simplifies Every Click",
     biggerPictureBody:
-      "Strong visual identity attracts attention, while thoughtful UX keeps people engaged. We bring brand strategy, graphic craftsmanship, and interface architecture together in one creative process—resulting in products that feel unmistakably yours and effortless for customers to navigate.",
+      "Strong visual identity attracts attention, while thoughtful UX keeps people engaged. We bring brand strategy, graphic craftsmanship, and interface architecture together in one creative process - resulting in products that feel unmistakably yours and effortless for customers to navigate.",
     offeringsTitle: "What We Craft",
     offerings: [
       {
@@ -1257,7 +1059,7 @@ export const CORE_SERVICES: ServiceItem[] = [
     biggerPictureEyebrow: "THE BIGGER PICTURE",
     biggerPictureTitle: "Connecting Creative Storytelling With Quantifiable ROI",
     biggerPictureBody:
-      "Great technology deserves an audience. We align search engineering, scroll-stopping visual creatives, and conversion-focused landing experiences under clear performance metrics—making sure every click pushes qualified prospects closer to inquiry or checkout.",
+      "Great technology deserves an audience. We align search engineering, scroll-stopping visual creatives, and conversion-focused landing experiences under clear performance metrics - making sure every click pushes qualified prospects closer to inquiry or checkout.",
     offeringsTitle: "What We Execute",
     offerings: [
       {
@@ -1326,6 +1128,106 @@ export const CORE_SERVICES: ServiceItem[] = [
     relatedPortfolioSlugs: [
       "ceylon-thamizhachi",
       "eva-glowing-skin",
+    ],
+    diagramType: "marketing",
+  },
+  {
+    id: "seo-aeo",
+    slug: "seo-aeo-optimization",
+    category: "it-solutions",
+    title: "SEO & AEO Optimization",
+    shortTitle: "SEO & AEO",
+    eyebrow: "SEARCH & AI DISCOVERY",
+    headline: "Rank on Google & Get Cited by AI Answer Engines",
+    heroSubheadline:
+      "Combine technical Search Engine Optimization (SEO) with Answer Engine Optimization (AEO) so your brand dominates traditional search results and AI-powered answers like ChatGPT, Perplexity, and Google AI Overviews.",
+    description:
+      "We optimize your site for both traditional search engines (SEO) and AI answer engines (AEO) using structured schema, entity clarity, and high-intent content.",
+    image: "/images/services/digital-marketing.jpg",
+    highlights: [
+      "Technical SEO, Core Web Vitals & crawl architecture",
+      "AEO structured data, JSON-LD schema & entity optimization",
+      "AI Overview, ChatGPT & Perplexity citation readiness",
+    ],
+    deliverables: [
+      "Full technical SEO & AEO readiness audit",
+      "JSON-LD schema markup (Organization, FAQ, Service, Product)",
+      "Answer-first content structuring & semantic keyword mapping",
+      "Search Console, AI citation & organic traffic reporting",
+    ],
+    techTags: ["Technical SEO", "AEO", "JSON-LD Schema", "AI Overviews", "Core Web Vitals"],
+    biggerPictureEyebrow: "THE BIGGER PICTURE",
+    biggerPictureTitle: "Winning Both Search Rankings and AI Answers",
+    biggerPictureBody:
+      "Search behavior has shifted - customers now ask AI assistants and search engines direct questions. We structure your website's technical foundation, schema entities, and authoritative content so search crawlers index you cleanly and AI answer engines cite your business as the trusted source.",
+    offeringsTitle: "What We Optimize",
+    offerings: [
+      {
+        title: "Technical & On-Page SEO",
+        summary:
+          "Build a fast, crawlable foundation that search engines can index and rank effortlessly.",
+        points: [
+          "Core Web Vitals, canonicals, sitemaps & clean URL hierarchy",
+          "High-intent keyword mapping & metadata optimization",
+          "Internal linking architecture for topical authority",
+        ],
+      },
+      {
+        title: "Answer Engine Optimization (AEO)",
+        summary:
+          "Structure your pages so LLMs and AI search engines extract and cite your brand accurately.",
+        points: [
+          "Direct, concise answer blocks formatted for AI Overviews & snippets",
+          "Entity-rich copy clarifying who you are, what you do, and where you serve",
+          "FAQ and conversational query targeting for voice & AI search",
+        ],
+      },
+      {
+        title: "Structured Data & Schema Markup",
+        summary:
+          "Speak directly to search and AI crawlers with machine-readable JSON-LD context.",
+        points: [
+          "Organization, LocalBusiness, Service & FAQPage schema",
+          "Product, Review & BreadcrumbList structured data",
+          "Rich-result validation with zero schema errors",
+        ],
+      },
+      {
+        title: "Local & Authority Growth",
+        summary:
+          "Strengthen regional and industry trust signals that boost both map pack rankings and AI citations.",
+        points: [
+          "Google Business Profile & local citation consistency",
+          "Authority content clusters & pillar-page strategy",
+          "Monthly ranking, impression & conversion tracking",
+        ],
+      },
+    ],
+    advantages: [
+      {
+        title: "Future-Proof Visibility",
+        description:
+          "Capture traffic from both classic Google SERPs and modern AI answer engines.",
+      },
+      {
+        title: "Developer-Level Technical SEO",
+        description:
+          "We fix rendering, speed, and schema directly in code - no bloated plugins required.",
+      },
+      {
+        title: "Higher-Intent Leads",
+        description:
+          "Rank and get cited for specific buyer questions that convert into real inquiries.",
+      },
+      {
+        title: "Measurable Compounding ROI",
+        description:
+          "Organic search and AI visibility continue bringing qualified leads without ongoing ad spend.",
+      },
+    ],
+    relatedPortfolioSlugs: [
+      "rkf-distributors",
+      "dr-k-umashankar",
     ],
     diagramType: "marketing",
   },

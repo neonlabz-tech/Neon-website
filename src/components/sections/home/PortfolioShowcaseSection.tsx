@@ -9,7 +9,7 @@ import { PORTFOLIO_ITEMS } from "@/data/portfolio";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { ActionPill } from "@/components/ui/ActionPill";
 
-const FEATURED_PORTFOLIO_ITEMS = PORTFOLIO_ITEMS.slice(0, 6);
+const FEATURED_PORTFOLIO_ITEMS = PORTFOLIO_ITEMS;
 const FEATURED_COUNT = FEATURED_PORTFOLIO_ITEMS.length;
 const START_HOLD = 0.06;
 const END_HOLD = 0.14;

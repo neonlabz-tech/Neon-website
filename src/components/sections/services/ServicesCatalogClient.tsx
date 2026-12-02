@@ -419,10 +419,10 @@ export function ServicesCatalogClient() {
                               spreadCardsOnScroll();
                             }
                           }}
-                          className={`glass-card isolate group relative flex h-full scroll-mt-28 flex-col justify-between overflow-hidden rounded-3xl !border-[1.5px] !border-[#0f0b24]/20 p-4 shadow-[0_14px_36px_-14px_rgba(15,11,36,0.14)] transition-[border-color,box-shadow,transform] duration-300 dark:!border-white/25 sm:p-7 lg:p-8 ${
+                          className={`glass-card isolate group relative flex h-full scroll-mt-28 flex-col justify-between overflow-hidden rounded-3xl !border-[1.5px] !border-white/70 !bg-white/75 p-4 shadow-[0_14px_36px_-14px_rgba(15,11,36,0.12),inset_0_1px_0_rgba(255,255,255,0.85)] backdrop-blur-2xl transition-[border-color,box-shadow,transform,background-color] duration-300 dark:!border-white/25 dark:!bg-white/[0.06] sm:p-7 lg:p-8 ${
                             isBuriedInDeck
                               ? "cursor-pointer"
-                              : "hover:-translate-y-1 hover:!border-[#6d3fea]/50 hover:shadow-[0_20px_44px_-16px_rgba(15,11,36,0.16)]"
+                              : "hover:-translate-y-1 hover:!border-[#8c2bff]/75 hover:!bg-white/90 hover:shadow-[0_0_34px_-4px_rgba(140,43,255,0.45),0_20px_44px_-14px_rgba(109,63,234,0.28)] dark:hover:!bg-white/[0.1]"
                           }`}
                         >
                           {/* Solid card plate active only while stacked in the fanned deck */}

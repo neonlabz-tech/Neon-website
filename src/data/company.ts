@@ -175,20 +175,24 @@ export const WHY_CHOOSE_PILLARS: PillarItem[] = [
 
 export const OUTSTANDING_FEATURES: PillarItem[] = [
   {
-    title: "Secure Solutions",
-    description: "We deliver secure and reliable IT services for your business.",
+    title: "Zero-Trust Security & Auth",
+    description:
+      "End-to-end encryption, role-based access control (RBAC), and hardened APIs built to protect production data.",
   },
   {
-    title: "Fast Communication",
-    description: "Quick and effective communication to support your needs.",
+    title: "CI/CD & Rapid Iteration",
+    description:
+      "Automated testing, staging previews, and direct engineering channels for fast, predictable release cycles.",
   },
   {
-    title: "Backup Solutions",
-    description: "Safe data backup and recovery for business continuity.",
+    title: "Resilient Cloud & Backups",
+    description:
+      "Multi-region cloud hosting, automated daily snapshots, and failover recovery for uninterrupted uptime.",
   },
   {
-    title: "Modern Technology",
-    description: "We use the latest tools and technologies to build advanced solutions.",
+    title: "Modern Scalable Architecture",
+    description:
+      "Modular, cloud-native systems across web, mobile, and custom software - engineered for high load and future scale.",
   },
 ];
 
@@ -213,53 +217,33 @@ export const TESTIMONIALS: TestimonialItem[] = [
 
 export const FAQS: FaqItem[] = [
   {
+    question: "What services does Neon Labz offer?",
+    answer:
+      "We offer custom software development, web & mobile applications, SaaS & ERP/CRM systems, branding & UI/UX design, SEO & AEO, and digital marketing solutions.",
+  },
+  {
     question: "How can Neon Labz support your business?",
     answer:
-      "We provide complete IT and digital solutions to improve performance, efficiency, and online presence.",
+      "We provide complete IT and digital solutions to improve performance, operational efficiency, and online presence.",
   },
   {
-    question: "Do you work with startups?",
+    question: "Do you work with startups and growing businesses?",
     answer:
-      "Yes, we support startups and growing businesses with scalable solutions.",
-  },
-  {
-    question: "Is digital marketing included?",
-    answer:
-      "Yes, we provide SEO, social media marketing, and paid advertising services.",
+      "Yes, we support both early-stage startups and established businesses with scalable, tailored solutions.",
   },
   {
     question: "How long does it take to complete a project?",
     answer:
-      "The timeline depends on the project requirements, but we ensure timely delivery with quality results.",
-  },
-  {
-    question: "What technologies do you use for development?",
-    answer:
-      "We use modern technologies and frameworks to build secure and scalable solutions.",
-  },
-  {
-    question: "What services do you offer?",
-    answer:
-      "We offer software development, mobile apps, branding, and digital marketing solutions.",
-  },
-  {
-    question: "Can you manage complete digital projects?",
-    answer:
-      "Yes, we handle projects from planning to deployment and maintenance.",
+      "The timeline depends on the project scope and requirements, but we ensure timely delivery with clear milestones and quality results.",
   },
   {
     question: "Do you provide ongoing support and maintenance?",
     answer:
-      "Yes, we offer continuous support, updates, and maintenance services to ensure smooth operations.",
-  },
-  {
-    question: "Can you customize solutions based on our business needs?",
-    answer:
-      "Yes, we create tailored solutions that match your specific business goals.",
+      "Yes, we offer continuous support, updates, and maintenance services to ensure smooth and secure operations after launch.",
   },
   {
     question: "How can we get started with Neon Labz?",
     answer:
-      "You can contact us via our website or email, and our team will guide you through the process.",
+      "You can contact us via our website, WhatsApp, or email, and our team will guide you through discovery and scoping.",
   },
 ];

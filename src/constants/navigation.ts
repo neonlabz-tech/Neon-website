@@ -19,16 +19,16 @@ export const MAIN_NAV_LINKS = [
 
 export const NAV_FEATURED_SERVICES = [
   {
-    title: "Website Development",
-    description: "Fast, responsive corporate & CMS websites",
-    href: "/services/website-development",
-    iconName: "globe",
+    title: "E-Commerce Solutions",
+    description: "High-converting storefronts & checkout flows",
+    href: "/services/ecommerce-solutions",
+    iconName: "shoppingBag",
   },
   {
-    title: "Full-Stack Development",
-    description: "Scalable custom software, portals & APIs",
-    href: "/services/full-stack-development",
-    iconName: "layers",
+    title: "Website Development",
+    description: "Websites, custom web apps, portals & APIs",
+    href: "/services/website-development",
+    iconName: "globe",
   },
   {
     title: "Mobile Applications",
@@ -53,10 +53,11 @@ export const FOOTER_NAVIGATE_LINKS = [
 ] as const;
 
 export const FOOTER_SOLUTION_LINKS = [
-  { label: "Mobile & Web Apps", href: "/services/mobile-web-applications" },
+  { label: "E-Commerce Solutions", href: "/services/ecommerce-solutions" },
+  { label: "Website Development", href: "/services/website-development" },
+  { label: "Mobile Applications", href: "/services/mobile-applications" },
   { label: "SaaS & Cloud Platforms", href: "/services/saas-solutions" },
   { label: "Custom ERP / CRM", href: "/services/erp-crm-solutions" },
-  { label: "E-Commerce Solutions", href: "/services/ecommerce-solutions" },
   { label: "Creative & Digital Growth", href: "/services?category=creative" },
 ] as const;
 

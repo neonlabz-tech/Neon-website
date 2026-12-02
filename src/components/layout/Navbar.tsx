@@ -15,6 +15,7 @@ import {
   ArrowRight,
   Globe,
   Smartphone,
+  ShoppingBag,
   Palette,
 } from "lucide-react";
 import {
@@ -35,8 +36,8 @@ const ICONS = {
 
 const SERVICE_DROPDOWN_ICONS = {
   globe: Globe,
-  layers: Layers,
   smartphone: Smartphone,
+  shoppingBag: ShoppingBag,
   palette: Palette,
 } as const;
 

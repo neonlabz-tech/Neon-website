@@ -46,17 +46,28 @@ export function ContactFormClient() {
     setErrorText("");
 
     try {
-      const res = await fetch("/api/contact", {
+      const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, phone, email, subject, message }),
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: process.env.NEXT_PUBLIC_WEB3FORMS_KEY ?? "",
+          from_name: "NeonLabz Website",
+          subject: `[NeonLabz Inquiry] ${subject}`,
+          name,
+          phone,
+          email,
+          message: message || "(No message body)",
+        }),
       });
-      const data = (await res.json()) as { ok?: boolean; error?: string };
+      const data = (await res.json()) as { success?: boolean; message?: string };
 
-      if (!res.ok || !data.ok) {
+      if (!res.ok || !data.success) {
         setStatus("error");
         setErrorText(
-          data.error ?? "Please double-check your details and try again."
+          data.message ?? "Please double-check your details and try again."
         );
         return;
       }
