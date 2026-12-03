@@ -5,11 +5,11 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     slug: "rkf-distributors",
     title: "RKF Distributors",
     category: "E-Commerce & Wholesale",
-    projectTitle: "RKF Distributors — Wholesale & Retail Importer Storefront",
+    projectTitle: "RKF Distributors - Wholesale & Retail Importer Storefront",
     tagline:
       "Multi-category direct-importer storefront with wholesale pricing tiers, live search, wishlist, and island-wide delivery.",
     overview:
-      "Engineered a high-volume wholesale and retail e-commerce platform for RKF Distributors (Pvt) Ltd in Jaffna, Sri Lanka—serving everyday household shoppers and bulk retail buyers across toys, party supplies, home & kitchen, stationery, and electronics with tiered wholesale savings, deal countdown timers, and island-wide delivery.",
+      "Engineered a high-volume wholesale and retail e-commerce platform for RKF Distributors (Pvt) Ltd in Jaffna, Sri Lanka - serving everyday household shoppers and bulk retail buyers across toys, party supplies, home & kitchen, stationery, and electronics with tiered wholesale savings, deal countdown timers, and island-wide delivery.",
     image: "/images/portfolio/rkf-distributors-hero.png",
     liveUrl: "https://www.rkfdistributors.lk/",
     whatWeDid: [
@@ -30,10 +30,38 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     accent: "#7975FF",
   },
   {
+    slug: "techna-technical-institute",
+    title: "Techna Technical Institute",
+    category: "Education & Web Platform",
+    projectTitle: "Techna Technical Institute - A/L Technology Stream Platform",
+    tagline:
+      "Modern academic portal for Sri Lanka's A/L Technology stream featuring 7 core subjects, top achievers, and student registration.",
+    overview:
+      "Designed and engineered the digital platform for Techna Technical Institute in Jaffna, Sri Lanka - presenting G.C.E. Advanced Level Technology stream programs across 7 core subjects alongside top achiever showcases, student testimonials, and streamlined online registration & WhatsApp support.",
+    image: "/images/portfolio/techna-hero.png",
+    liveUrl: "https://www.techna.lk/",
+    whatWeDid: [
+      "Built a dynamic academic web platform with dedicated Home, Subjects, Contact, Login, and Student Registration flows",
+      "Highlighted key institute milestones (6+ years, 7 core subjects, 700+ students, 98% pass rate) and interactive program cards",
+      "Integrated Top Achievers result showcases, a student testimonial carousel, and instant WhatsApp enquiry support",
+    ],
+    results: [
+      "Positioned Techna as a leading digital-first A/L Technology education hub in Northern Sri Lanka",
+      "Simplified subject discovery across Engineering Technology, Bio Systems Technology, SFT, ICT, and more",
+      "Faster prospective student enquiries and online registrations via integrated Apply Now and WhatsApp channels",
+    ],
+    metrics: [
+      { label: "Students", value: "700+ Enrolled" },
+      { label: "Curriculum", value: "7 Core Subjects" },
+      { label: "Pass Rate", value: "98% Achieved" },
+    ],
+    accent: "#6d3fea",
+  },
+  {
     slug: "magnify-creations",
     title: "Magnify Creations",
     category: "E-Commerce Solutions",
-    projectTitle: "Magnify Creations — Custom Photo Magnets Storefront",
+    projectTitle: "Magnify Creations - Custom Photo Magnets Storefront",
     tagline:
       "Personalized fridge magnet e-commerce platform with live framing sets and island-wide Cash on Delivery.",
     overview:
@@ -61,11 +89,11 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     slug: "eva-glowing-skin",
     title: "Eva Glowing Skin",
     category: "E-Commerce Solutions",
-    projectTitle: "Eva Glowing Skin — Skincare & Beauty E-Commerce Store",
+    projectTitle: "Eva Glowing Skin - Skincare & Beauty E-Commerce Store",
     tagline:
       "Curated skincare retail storefront with skin-type discovery, 6 curated combos, and 1-click WhatsApp checkout.",
     overview:
-      "Created an inviting digital storefront for Eva Glowing Skin in Jaffna, Sri Lanka—helping beauty shoppers browse by skin type (Dry, Normal, Oily, Combination, Brightening, and Acne) and order curated multi-step skincare bundles effortlessly via pre-filled WhatsApp checkout.",
+      "Created an inviting digital storefront for Eva Glowing Skin in Jaffna, Sri Lanka - helping beauty shoppers browse by skin type (Dry, Normal, Oily, Combination, Brightening, and Acne) and order curated multi-step skincare bundles effortlessly via pre-filled WhatsApp checkout.",
     image: "/images/portfolio/eva-glowing-skin-hero.png",
     liveUrl: "https://www.evaglowingskin.com/",
     whatWeDid: [
@@ -89,16 +117,16 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     slug: "jenthu-nail-and-bridal",
     title: "Jenthu Nail & Bridal",
     category: "Branding & UI/UX Design",
-    projectTitle: "Jenthu Nail & Bridal — Luxury Bridal & Beauty Studio Website",
+    projectTitle: "Jenthu Nail & Bridal - Luxury Bridal & Beauty Studio Website",
     tagline:
       "Boutique bridal makeup and nail artistry showcase with service-specific WhatsApp appointment booking.",
     overview:
-      "Designed an editorial, luxury web presence for Jenthu Nail & Bridal Studio in Kokuvil, Jaffna—presenting signature bridal makeup, graduation styling, guest makeup, hairstyling, and nail artistry alongside instant WhatsApp booking and interactive client enquiry forms.",
+      "Designed an editorial, luxury web presence for Jenthu Nail & Bridal Studio in Kokuvil, Jaffna - presenting signature bridal makeup, graduation styling, guest makeup, hairstyling, and nail artistry alongside instant WhatsApp booking and interactive client enquiry forms.",
     image: "/images/portfolio/jenthu-nail-bridal-hero.png",
     liveUrl: "https://www.jenthunailandbridal.com/",
     whatWeDid: [
       "Established a refined editorial typography system paired with rose-magenta accents and soft ivory surfaces",
-      "Built individual service showcases—each wired to pre-filled WhatsApp appointment booking links",
+      "Built individual service showcases - each wired to pre-filled WhatsApp appointment booking links",
       "Integrated client review highlights, daily studio hours, an interactive MetForm enquiry workflow, and embedded Jaffna map",
     ],
     results: [
@@ -117,7 +145,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     slug: "templateza",
     title: "Templateza",
     category: "SaaS Solutions",
-    projectTitle: "Templateza — Subscription Design Assets Marketplace",
+    projectTitle: "Templateza - Subscription Design Assets Marketplace",
     tagline:
       "Multi-tier SaaS template library spanning 15+ design categories, licensing workflows, and instant source downloads.",
     overview:
@@ -145,11 +173,11 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     slug: "ceylon-thamizhachi",
     title: "Ceylon Thamizhachi",
     category: "Web & Creative Platform",
-    projectTitle: "Ceylon Thamizhachi — Women's Masterclasses & Events Platform",
+    projectTitle: "Ceylon Thamizhachi - Women's Masterclasses & Events Platform",
     tagline:
       "Community masterclasses, upcoming event registration, and 7-district impact showcase empowering women across Sri Lanka.",
     overview:
-      "Crafted a warm, dignified digital platform for Ceylon Thamizhachi (Pvt) Ltd to showcase one-day vocational masterclasses across Sri Lanka—highlighting 750+ seminar participants across 7 districts alongside arched event galleries, upcoming workshop sliders, and district-based WhatsApp & form registrations.",
+      "Crafted a warm, dignified digital platform for Ceylon Thamizhachi (Pvt) Ltd to showcase one-day vocational masterclasses across Sri Lanka - highlighting 750+ seminar participants across 7 districts alongside arched event galleries, upcoming workshop sliders, and district-based WhatsApp & form registrations.",
     image: "/images/portfolio/ceylon-thamizhachi-hero.png",
     liveUrl: "https://www.ceylonthamizhachi.com/",
     whatWeDid: [
@@ -166,34 +194,6 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
       { label: "Participants", value: "750+ Trained" },
       { label: "Outreach", value: "7 Districts" },
       { label: "Skills", value: "6 Masterclasses" },
-    ],
-    accent: "#6d3fea",
-  },
-  {
-    slug: "techna-technical-institute",
-    title: "Techna Technical Institute",
-    category: "Education & Web Platform",
-    projectTitle: "Techna Technical Institute — A/L Technology Stream Platform",
-    tagline:
-      "Modern academic portal for Sri Lanka's A/L Technology stream featuring 7 core subjects, top achievers, and student registration.",
-    overview:
-      "Designed and engineered the digital platform for Techna Technical Institute in Jaffna, Sri Lanka—presenting G.C.E. Advanced Level Technology stream programs across 7 core subjects alongside top achiever showcases, student testimonials, and streamlined online registration & WhatsApp support.",
-    image: "/images/portfolio/techna-hero.png",
-    liveUrl: "https://www.techna.lk/",
-    whatWeDid: [
-      "Built a dynamic academic web platform with dedicated Home, Subjects, Contact, Login, and Student Registration flows",
-      "Highlighted key institute milestones (6+ years, 7 core subjects, 700+ students, 98% pass rate) and interactive program cards",
-      "Integrated Top Achievers result showcases, a student testimonial carousel, and instant WhatsApp enquiry support",
-    ],
-    results: [
-      "Positioned Techna as a leading digital-first A/L Technology education hub in Northern Sri Lanka",
-      "Simplified subject discovery across Engineering Technology, Bio Systems Technology, SFT, ICT, and more",
-      "Faster prospective student enquiries and online registrations via integrated Apply Now and WhatsApp channels",
-    ],
-    metrics: [
-      { label: "Students", value: "700+ Enrolled" },
-      { label: "Curriculum", value: "7 Core Subjects" },
-      { label: "Pass Rate", value: "98% Achieved" },
     ],
     accent: "#6d3fea",
   },

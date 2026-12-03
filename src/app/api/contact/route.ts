@@ -14,41 +14,41 @@ export async function POST(request: Request) {
       );
     }
 
-    // const { name, phone, email, subject, message } = validation.data;
-    //
-    // const resendKey = process.env.RESEND_API_KEY;
-    // const toEmail = process.env.CONTACT_TO_EMAIL || "info@theneonlabz.com";
-    // const fromEmail =
-    //   process.env.CONTACT_FROM_EMAIL ||
-    //   "NeonLabz Website <onboarding@resend.dev>";
-    //
-    // if (resendKey) {
-    //   const resendRes = await fetch("https://api.resend.com/emails", {
-    //     method: "POST",
-    //     headers: {
-    //       Authorization: `Bearer ${resendKey}`,
-    //       "Content-Type": "application/json",
-    //     },
-    //     body: JSON.stringify({
-    //       from: fromEmail,
-    //       to: [toEmail],
-    //       reply_to: email,
-    //       subject: `[NeonLabz Inquiry] ${subject}`,
-    //       text: `Name: ${name}\nPhone: ${phone}\nEmail: ${email}\nSubject: ${subject}\n\nMessage:\n${message || "(No message body)"}`,
-    //     }),
-    //   });
-    //
-    //   if (!resendRes.ok) {
-    //     return NextResponse.json(
-    //       {
-    //         ok: false,
-    //         error:
-    //           "Unable to forward email right now. Please contact us via WhatsApp or info@theneonlabz.com.",
-    //       },
-    //       { status: 502 }
-    //     );
-    //   }
-    // }
+    const { name, phone, email, subject, message } = validation.data;
+
+    const web3Res = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify({
+        access_key: "e8a43d04-2b3e-4e5b-a895-e6843121f54c",
+        from_name: "NeonLabz Website",
+        subject: `[NeonLabz Inquiry] ${subject}`,
+        name,
+        phone,
+        email,
+        message: message || "(No message body)",
+      }),
+    });
+
+    const web3Data = (await web3Res.json()) as {
+      success?: boolean;
+      message?: string;
+    };
+
+    if (!web3Res.ok || !web3Data.success) {
+      return NextResponse.json(
+        {
+          ok: false,
+          error:
+            web3Data.message ||
+            "Unable to forward email right now. Please contact us via WhatsApp or info@theneonlabz.com.",
+        },
+        { status: 502 }
+      );
+    }
 
     return NextResponse.json({ ok: true });
   } catch {

@@ -21,9 +21,24 @@ export async function generateMetadata({
   const { slug } = await params;
   const post = BLOG_POSTS.find((p) => p.slug === slug);
   if (!post) return { title: "Insights" };
+  const url = `${ROUTES.blog}/${post.slug}`;
   return {
-    title: post.title,
+    title: post.seoTitle,
     description: post.excerpt,
+    alternates: { canonical: url },
+    openGraph: {
+      type: "article",
+      url,
+      title: post.seoTitle,
+      description: post.excerpt,
+      images: [{ url: post.image, alt: post.imageAlt }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: post.seoTitle,
+      description: post.excerpt,
+      images: [{ url: post.image, alt: post.imageAlt }],
+    },
   };
 }
 
@@ -38,6 +53,10 @@ export default async function BlogDetailPage({
   if (!post) {
     notFound();
   }
+  const relatedPosts = post.relatedSlugs.flatMap((relatedSlug) => {
+    const related = BLOG_POSTS.find((entry) => entry.slug === relatedSlug);
+    return related ? [related] : [];
+  });
 
   return (
     <div className="relative overflow-x-clip bg-white pt-28 sm:pt-36">
@@ -71,7 +90,7 @@ export default async function BlogDetailPage({
               <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[#0f0b24]/[0.08] bg-[#f6f4fc]">
                 <Image
                   src={post.image}
-                  alt={post.title}
+                  alt={post.imageAlt}
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 50vw"
@@ -94,6 +113,38 @@ export default async function BlogDetailPage({
             </section>
           ))}
         </div>
+        <section className="mt-12" aria-labelledby="related-articles">
+          <h2 id="related-articles" className="text-2xl font-medium text-[#0f0b24]">
+            Related articles
+          </h2>
+          <div className="mt-5 grid gap-5 sm:grid-cols-2">
+            {relatedPosts.map((related) => (
+              <Link
+                key={related.slug}
+                href={`${ROUTES.blog}/${related.slug}`}
+                className="glass-card-strong group overflow-hidden rounded-2xl"
+              >
+                <div className="relative aspect-[16/9] overflow-hidden">
+                  <Image
+                    src={related.image}
+                    alt=""
+                    fill
+                    sizes="(max-width: 640px) 100vw, 50vw"
+                    className="object-cover"
+                  />
+                </div>
+                <div className="space-y-2 p-5">
+                  <h3 className="font-medium text-[#0f0b24] group-hover:underline">
+                    {related.title}
+                  </h3>
+                  <p className="text-sm leading-relaxed text-[#474269]">
+                    {related.excerpt}
+                  </p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
       </article>
 
       <CtaConnectBanner />

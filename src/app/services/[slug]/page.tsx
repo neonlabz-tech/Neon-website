@@ -23,6 +23,7 @@ import {
 import { PORTFOLIO_ITEMS } from "@/data/portfolio";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { ActionPill } from "@/components/ui/ActionPill";
+import { RelatedCaseStudiesCarousel } from "@/components/sections/services/RelatedCaseStudiesCarousel";
 import { CtaConnectBanner } from "@/components/sections/shared/CtaConnectBanner";
 
 const CATEGORY_LABELS: Record<"it-solutions" | "creative", string> = {
@@ -372,57 +373,7 @@ export default async function ServiceDetailPage({
               </Link>
             </div>
 
-            <div className="mt-9 grid grid-cols-1 gap-6 md:grid-cols-2">
-              {relatedPortfolio.map((work) => (
-                <Link
-                  key={work.slug}
-                  href={`/portfolio/${work.slug}`}
-                  className="glass-card group flex flex-col overflow-hidden rounded-3xl p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#6d3fea]/35 sm:p-6"
-                >
-                  <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-[#0f0b24]/[0.08] bg-[#f6f4fc]">
-                    <Image
-                      src={work.image}
-                      alt={work.projectTitle}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 45vw"
-                      className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                    />
-                  </div>
-
-                  <div className="mt-5 flex flex-1 flex-col justify-between">
-                    <div>
-                      <span className="rounded-full border border-[#0f0b24]/[0.08] bg-[#faf9fe] px-3 py-1 text-[11px] font-medium uppercase tracking-[0.18em] text-[#5b2ee0]">
-                        {work.category}
-                      </span>
-                      <h3 className="mt-3.5 text-xl font-medium tracking-[-0.02em] text-[#0f0b24] group-hover:text-[#5b2ee0]">
-                        {work.projectTitle}
-                      </h3>
-                      <p className="mt-2 text-sm leading-relaxed text-[#474269]">
-                        {work.tagline}
-                      </p>
-                    </div>
-
-                    <div className="mt-5 flex items-center justify-between border-t border-[#0f0b24]/[0.08] pt-4">
-                      <div className="flex flex-wrap gap-2">
-                        {work.metrics.slice(0, 2).map((metric) => (
-                          <span
-                            key={metric.label}
-                            className="rounded-full border border-[#0f0b24]/[0.08] bg-[#faf9fe] px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#474269]"
-                          >
-                            {metric.value}
-                          </span>
-                        ))}
-                      </div>
-
-                      <span className="inline-flex items-center gap-1.5 text-sm font-medium text-[#5b2ee0]">
-                        <span>Case Study</span>
-                        <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
-                      </span>
-                    </div>
-                  </div>
-                </Link>
-              ))}
-            </div>
+            <RelatedCaseStudiesCarousel items={relatedPortfolio} />
           </div>
         </section>
       ) : null}

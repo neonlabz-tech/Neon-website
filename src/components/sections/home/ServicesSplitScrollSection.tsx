@@ -9,7 +9,7 @@ import {
   Palette,
   Sparkles,
   Globe,
-  Layers,
+  ShoppingBag,
   Smartphone,
   TrendingUp,
 } from "lucide-react";
@@ -24,31 +24,31 @@ interface ServiceCardItem {
   tags: string[];
   href: string;
   theme: "blue" | "purple" | "pink" | "violet" | "fuchsia" | "emerald";
-  graphicType: "website" | "fullstack" | "mobile" | "uiux" | "brand" | "marketing";
+  graphicType: "website" | "mobile" | "ecommerce" | "uiux" | "brand" | "marketing";
 }
 
 const IT_SERVICES: ServiceCardItem[] = [
   {
-    id: "website-dev",
+    id: "ecommerce-solutions",
     number: "01",
+    title: "E-Commerce Solutions",
+    description:
+      "High-converting online storefronts with seamless payment checkouts, inventory control, and mobile-first shopping journeys.",
+    tags: ["Storefronts", "Payments", "Inventory"],
+    href: `${ROUTES.services}/ecommerce-solutions`,
+    theme: "purple",
+    graphicType: "ecommerce",
+  },
+  {
+    id: "website-dev",
+    number: "02",
     title: "Website Development",
     description:
-      "Fast, responsive websites that build trust, engage visitors and drive real business growth with modern design and speed.",
-    tags: ["WordPress", "Elementor", "React"],
+      "Fast, responsive websites, custom web portals, and scalable APIs engineered for performance, security, and growth.",
+    tags: ["Next.js", "React", "Node.js", "WordPress"],
     href: `${ROUTES.services}/website-development`,
     theme: "blue",
     graphicType: "website",
-  },
-  {
-    id: "fullstack-dev",
-    number: "02",
-    title: "Full-Stack Development",
-    description:
-      "Scalable applications and digital systems engineered for performance, security, and seamless day-to-day business operations.",
-    tags: ["Next.js", "Node.js", "Supabase"],
-    href: `${ROUTES.services}/full-stack-development`,
-    theme: "purple",
-    graphicType: "fullstack",
   },
   {
     id: "mobile-apps",
@@ -166,10 +166,10 @@ function getCardIcon(graphicType: ServiceCardItem["graphicType"]) {
   switch (graphicType) {
     case "website":
       return Globe;
-    case "fullstack":
-      return Layers;
     case "mobile":
       return Smartphone;
+    case "ecommerce":
+      return ShoppingBag;
     case "uiux":
       return Palette;
     case "brand":
@@ -248,7 +248,7 @@ function CardGraphicIllustration({ type }: { type: ServiceCardItem["graphicType"
     );
   }
 
-  if (type === "fullstack") {
+  if (type === "ecommerce") {
     return (
       <svg
         viewBox="0 0 320 180"
@@ -258,66 +258,64 @@ function CardGraphicIllustration({ type }: { type: ServiceCardItem["graphicType"
         aria-hidden="true"
       >
         <defs>
-          <linearGradient id="purple-glow" x1="160" y1="50" x2="160" y2="160" gradientUnits="userSpaceOnUse">
+          <linearGradient id="ecom-glow" x1="160" y1="50" x2="160" y2="160" gradientUnits="userSpaceOnUse">
             <stop stopColor="#a855f7" stopOpacity="0.22" />
             <stop offset="1" stopColor="#c084fc" stopOpacity="0" />
           </linearGradient>
-          <linearGradient id="layer-bottom" x1="60" y1="80" x2="200" y2="140" gradientUnits="userSpaceOnUse">
-            <stop stopColor="#f3e8ff" />
-            <stop offset="1" stopColor="#e9d5ff" />
-          </linearGradient>
-          <linearGradient id="layer-mid" x1="70" y1="65" x2="210" y2="125" gradientUnits="userSpaceOnUse">
-            <stop stopColor="#e9d5ff" />
-            <stop offset="1" stopColor="#d8b4fe" />
-          </linearGradient>
-          <linearGradient id="code-window" x1="130" y1="70" x2="270" y2="150" gradientUnits="userSpaceOnUse">
+          <linearGradient id="ecom-card" x1="65" y1="30" x2="235" y2="145" gradientUnits="userSpaceOnUse">
             <stop stopColor="#ffffff" stopOpacity="0.96" />
             <stop offset="1" stopColor="#faf5ff" stopOpacity="0.88" />
           </linearGradient>
-          <filter id="purple-shadow" x="30" y="30" width="260" height="140" filterUnits="userSpaceOnUse">
+          <linearGradient id="ecom-bag" x1="185" y1="52" x2="255" y2="132" gradientUnits="userSpaceOnUse">
+            <stop stopColor="#8b5cf6" />
+            <stop offset="1" stopColor="#6d28d9" />
+          </linearGradient>
+          <filter id="ecom-shadow" x="35" y="20" width="230" height="145" filterUnits="userSpaceOnUse">
             <feDropShadow dx="0" dy="10" stdDeviation="14" floodColor="#7c3aed" floodOpacity="0.2" />
+          </filter>
+          <filter id="ecom-bag-shadow" x="170" y="42" width="110" height="110" filterUnits="userSpaceOnUse">
+            <feDropShadow dx="0" dy="8" stdDeviation="10" floodColor="#6d28d9" floodOpacity="0.28" />
           </filter>
         </defs>
 
         {/* Ambient background glow */}
-        <ellipse cx="160" cy="105" rx="110" ry="46" fill="url(#purple-glow)" />
+        <ellipse cx="160" cy="108" rx="112" ry="46" fill="url(#ecom-glow)" />
 
-        {/* Stacked isometric layers in background */}
-        <g transform="translate(10, 0)">
-          {/* Bottom plate */}
-          <path
-            d="M75 105 L145 74 L195 95 L125 126 Z"
-            fill="url(#layer-bottom)"
-            stroke="#d8b4fe"
-            strokeWidth="1.2"
-          />
-          {/* Middle plate */}
-          <path
-            d="M85 90 L155 59 L205 80 L135 111 Z"
-            fill="url(#layer-mid)"
-            stroke="#c084fc"
-            strokeWidth="1.2"
-          />
+        {/* Storefront Product Card */}
+        <g filter="url(#ecom-shadow)">
+          <rect x="48" y="30" width="176" height="116" rx="18" fill="url(#ecom-card)" stroke="#d8b4fe" strokeWidth="1.5" />
+          {/* Product Preview Block */}
+          <rect x="64" y="46" width="64" height="62" rx="12" fill="#f3e8ff" />
+          <circle cx="96" cy="77" r="14" fill="#c084fc" fillOpacity="0.45" />
+          {/* Title & Price Lines */}
+          <rect x="140" y="50" width="66" height="9" rx="4.5" fill="#c084fc" fillOpacity="0.6" />
+          <rect x="140" y="67" width="46" height="7" rx="3.5" fill="#e9d5ff" />
+          {/* Checkout Button Bar */}
+          <rect x="64" y="118" width="92" height="14" rx="7" fill="#7c3aed" fillOpacity="0.85" />
+          <rect x="78" y="123" width="38" height="4" rx="2" fill="#ffffff" />
         </g>
 
-        {/* Front 3D Code Window with </> */}
-        <g filter="url(#purple-shadow)">
-          <rect x="140" y="44" width="130" height="92" rx="18" fill="url(#code-window)" stroke="#d8b4fe" strokeWidth="1.5" />
-          <circle cx="158" cy="60" r="3.5" fill="#f87171" />
-          <circle cx="170" cy="60" r="3.5" fill="#fbbf24" />
-          <circle cx="182" cy="60" r="3.5" fill="#34d399" />
-
-          {/* </> Big Code Symbol */}
+        {/* Floating 3D Shopping Bag Badge */}
+        <g filter="url(#ecom-bag-shadow)">
           <path
-            d="M174 94 L162 104 L174 114 M196 94 L208 104 L196 114 M190 90 L180 118"
+            d="M196 68 H248 L254 128 C254 134 249 138 243 138 H201 C195 138 190 134 190 128 L196 68 Z"
+            fill="url(#ecom-bag)"
+          />
+          <path
+            d="M210 68 V58 C210 51 215 46 222 46 C229 46 234 51 234 58 V68"
             stroke="#7c3aed"
-            strokeWidth="3.5"
+            strokeWidth="4"
+            strokeLinecap="round"
+            fill="none"
+          />
+          {/* Verified Checkout Tick */}
+          <path
+            d="M213 103 L220 110 L233 95"
+            stroke="#ffffff"
+            strokeWidth="3"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
-
-          <rect x="222" y="98" width="32" height="5" rx="2.5" fill="#e9d5ff" />
-          <rect x="222" y="108" width="22" height="5" rx="2.5" fill="#e9d5ff" />
         </g>
       </svg>
     );

@@ -97,11 +97,14 @@ export interface BlogSection {
 export interface BlogPost {
   slug: string;
   title: string;
+  seoTitle: string;
   category: string;
   date: string;
   readTime: string;
   image: string;
+  imageAlt: string;
   excerpt: string;
+  relatedSlugs: string[];
   sections: BlogSection[];
 }
 

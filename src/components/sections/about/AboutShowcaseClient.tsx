@@ -6,79 +6,18 @@ import { ROUTES } from "@/constants/navigation";
 import {
   COMPANY_INFO,
   OUTSTANDING_FEATURES,
-  STATS_METRICS,
 } from "@/data/company";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { ActionPill } from "@/components/ui/ActionPill";
 
 const FEATURE_ICONS = [ShieldCheck, Zap, HardDrive, Cpu];
 
-const ABOUT_KPIS = [
-  {
-    id: "years-experience",
-    target: 5,
-    decimals: 0,
-    padZero: true,
-    suffix: "+",
-    label: "Years Experience",
-    accentClass: "text-[#0f0b24]",
-  },
-  {
-    id: "success-rate",
-    target: 98,
-    decimals: 0,
-    padZero: false,
-    suffix: "%",
-    label: "Success Rate",
-    accentClass: "text-[#0c7a56]",
-  },
-  {
-    id: "active-countries",
-    target: 2,
-    decimals: 0,
-    padZero: true,
-    suffix: "",
-    label: "Active Countries",
-    accentClass: "text-[#5b2ee0]",
-  },
-  {
-    id: "client-rating",
-    target: 4.9,
-    decimals: 1,
-    padZero: false,
-    suffix: "★",
-    label: "Client Rating",
-    accentClass: "text-[#d97706]",
-  },
-] as const;
-
-const COUNT_DURATION_MS = 1500;
-
-function formatKpiValue(
-  target: number,
-  decimals: number,
-  padZero: boolean,
-  suffix: string,
-  progress: number
-): string {
-  const current = Math.min(target, target * progress);
-  if (decimals > 0) {
-    return `${current.toFixed(decimals)}${suffix}`;
-  }
-  const rounded = Math.round(current);
-  const padded = padZero && rounded < 10 ? `0${rounded}` : `${rounded}`;
-  return `${padded}${suffix}`;
-}
-
 export function AboutShowcaseClient() {
   const storyRef = useRef<HTMLElement>(null);
-  const statsRef = useRef<HTMLElement>(null);
   const featuresRef = useRef<HTMLElement>(null);
 
   const [storyEntered, setStoryEntered] = useState(false);
-  const [statsEntered, setStatsEntered] = useState(false);
   const [featuresEntered, setFeaturesEntered] = useState(false);
-  const [countProgress, setCountProgress] = useState(0);
 
   const [activeFeature, setActiveFeature] = useState(0);
   const isFeaturePausedRef = useRef(false);
@@ -119,40 +58,15 @@ export function AboutShowcaseClient() {
     const cleanStory = observeSection(storyRef.current, () =>
       setStoryEntered(true)
     );
-    const cleanStats = observeSection(statsRef.current, () =>
-      setStatsEntered(true)
-    );
     const cleanFeatures = observeSection(featuresRef.current, () =>
       setFeaturesEntered(true)
     );
 
     return () => {
       cleanStory?.();
-      cleanStats?.();
       cleanFeatures?.();
     };
   }, []);
-
-  // Cubic ease-out count-up + capability bar fill triggered when Stats enters viewport
-  useEffect(() => {
-    if (!statsEntered) return;
-
-    let rafId = 0;
-    const startTime = performance.now();
-
-    const tick = (now: number) => {
-      const raw = Math.min(1, (now - startTime) / COUNT_DURATION_MS);
-      const eased = 1 - Math.pow(1 - raw, 3);
-      setCountProgress(eased);
-
-      if (raw < 1) {
-        rafId = requestAnimationFrame(tick);
-      }
-    };
-
-    rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
-  }, [statsEntered]);
 
   // Smooth auto-spotlight cycle across the 4 core differentiators
   useEffect(() => {
@@ -356,104 +270,6 @@ export function AboutShowcaseClient() {
                     </div>
                   </div>
                 </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. Performance & Scale (Scroll-Triggered Count-Up KPIs + Animated Capability Bars) */}
-      <section ref={statsRef} className="bg-white py-12 sm:py-16">
-        <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10 2xl:max-w-[1560px]">
-          <div className="stats-panel-surface relative overflow-hidden rounded-3xl p-6 sm:p-10 lg:p-12">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute top-0 left-1/2 h-px w-3/4 -translate-x-1/2 bg-gradient-to-r from-transparent via-[#6d3fea]/35 to-transparent"
-            />
-
-            <div className="relative z-10 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
-              <div className="lg:col-span-5">
-                <Eyebrow label="PERFORMANCE & SCALE" align="left" />
-                <h2 className="mt-5 text-3xl font-bold tracking-[-0.03em] text-[#0f0b24] sm:text-4xl">
-                  Measurable{" "}
-                  <span className="neon-gradient-text">Standards</span> Across
-                  Every Engagement
-                </h2>
-
-                <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-5">
-                  {ABOUT_KPIS.map((kpi, idx) => (
-                    <div
-                      key={kpi.id}
-                      style={{ transitionDelay: `${idx * 90}ms` }}
-                      className={`transition-all duration-700 ease-out ${
-                        statsEntered
-                          ? "translate-y-0 opacity-100"
-                          : "translate-y-5 opacity-0"
-                      }`}
-                    >
-                      <div className="group h-full rounded-2xl border border-[#0f0b24]/[0.08] bg-[#faf9fe] p-4 transition-all duration-300 hover:-translate-y-1 hover:border-[#6d3fea]/30 hover:bg-white">
-                        <div
-                          className={`font-mono text-2xl font-semibold tabular-nums transition-transform duration-300 group-hover:scale-105 sm:text-3xl ${kpi.accentClass}`}
-                        >
-                          {formatKpiValue(
-                            kpi.target,
-                            kpi.decimals,
-                            kpi.padZero,
-                            kpi.suffix,
-                            countProgress
-                          )}
-                        </div>
-                        <span
-                          aria-hidden="true"
-                          className="mt-2 block h-0.5 w-6 rounded-full bg-gradient-to-r from-[#6d3fea] via-[#8c2bff] to-[#e10afa] opacity-75 transition-all duration-300 group-hover:w-12 group-hover:opacity-100"
-                        />
-                        <div className="mt-2 text-xs text-[#645e8a]">
-                          {kpi.label}
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="space-y-5 lg:col-span-7">
-                {STATS_METRICS.capabilityBars.map((bar, idx) => {
-                  const animatedPercent = Math.round(bar.value * countProgress);
-                  return (
-                    <div
-                      key={bar.label}
-                      style={{ transitionDelay: `${idx * 90}ms` }}
-                      className={`transition-all duration-700 ease-out ${
-                        statsEntered
-                          ? "translate-y-0 opacity-100"
-                          : "translate-y-4 opacity-0"
-                      }`}
-                    >
-                      <div className="flex items-center justify-between text-sm">
-                        <span className="font-medium text-[#0f0b24]">
-                          {bar.label}
-                        </span>
-                        <span className="font-mono font-semibold text-[#5b2ee0] tabular-nums">
-                          {animatedPercent}%
-                        </span>
-                      </div>
-                      <div className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-[#0f0b24]/[0.06]">
-                        <div
-                          className="relative h-full overflow-hidden rounded-full bg-gradient-to-r from-[#6d3fea] via-[#8c2bff] to-[#c312fb] transition-[width] duration-1000 ease-out"
-                          style={{
-                            width: statsEntered ? `${bar.value}%` : "0%",
-                            transitionDelay: `${140 + idx * 90}ms`,
-                          }}
-                        >
-                          <span
-                            aria-hidden="true"
-                            className="animate-bar-shimmer absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/45 to-transparent"
-                          />
-                        </div>
-                      </div>
-                    </div>
-                  );
-                })}
               </div>
             </div>
           </div>
