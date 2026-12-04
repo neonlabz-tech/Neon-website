@@ -106,6 +106,7 @@ export interface BlogPost {
   excerpt: string;
   relatedSlugs: string[];
   sections: BlogSection[];
+  articleContent?: import("@tiptap/core").JSONContent;
 }
 
 export interface ProcessStep {

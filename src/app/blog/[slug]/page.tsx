@@ -1,17 +1,20 @@
 import type { Metadata } from "next";
+import { cache } from "react";
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
+import { renderToReactElement } from "@tiptap/static-renderer/pm/react";
 import { ROUTES } from "@/constants/navigation";
-import { BLOG_POSTS } from "@/data/blog";
+import { blogArticleExtensions } from "@/lib/blog-article";
+import { listBlogPosts } from "@/lib/blog-store";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { CtaConnectBanner } from "@/components/sections/shared/CtaConnectBanner";
 
-export async function generateStaticParams() {
-  return BLOG_POSTS.map((post) => ({ slug: post.slug }));
-}
+export const dynamic = "force-dynamic";
+
+const getPosts = cache(() => listBlogPosts());
 
 export async function generateMetadata({
   params,
@@ -19,7 +22,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const post = BLOG_POSTS.find((p) => p.slug === slug);
+  const post = (await getPosts()).find((p) => p.slug === slug);
   if (!post) return { title: "Insights" };
   const url = `${ROUTES.blog}/${post.slug}`;
   return {
@@ -48,13 +51,14 @@ export default async function BlogDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const post = BLOG_POSTS.find((p) => p.slug === slug);
+  const posts = await getPosts();
+  const post = posts.find((p) => p.slug === slug);
 
   if (!post) {
     notFound();
   }
   const relatedPosts = post.relatedSlugs.flatMap((relatedSlug) => {
-    const related = BLOG_POSTS.find((entry) => entry.slug === relatedSlug);
+    const related = posts.find((entry) => entry.slug === relatedSlug);
     return related ? [related] : [];
   });
 
@@ -91,6 +95,7 @@ export default async function BlogDetailPage({
                 <Image
                   src={post.image}
                   alt={post.imageAlt}
+                  unoptimized={post.image.startsWith("/api/blog-cover/")}
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 50vw"
@@ -101,18 +106,26 @@ export default async function BlogDetailPage({
           </div>
         </div>
 
-        <div className="glass-card-strong mt-10 grid grid-cols-1 gap-8 rounded-3xl p-7 sm:p-10 lg:grid-cols-2 lg:gap-10">
-          {post.sections.map((section) => (
-            <section key={section.heading} className="space-y-3">
-              <h2 className="text-xl font-medium text-[#0f0b24] sm:text-2xl">
-                {section.heading}
-              </h2>
-              <p className="text-sm leading-relaxed text-[#474269] sm:text-base">
-                {section.body}
-              </p>
-            </section>
-          ))}
-        </div>
+        {post.articleContent ? (
+          <div className="glass-card-strong mt-10 rounded-3xl p-5 sm:p-10">
+            <div className="blog-prose mx-auto max-w-4xl">
+              {renderToReactElement({ content: post.articleContent, extensions: blogArticleExtensions })}
+            </div>
+          </div>
+        ) : (
+          <div className="glass-card-strong mt-10 grid grid-cols-1 gap-8 rounded-3xl p-7 sm:p-10 lg:grid-cols-2 lg:gap-10">
+            {post.sections.map((section) => (
+              <section key={section.heading} className="space-y-3">
+                <h2 className="text-xl font-medium text-[#0f0b24] sm:text-2xl">
+                  {section.heading}
+                </h2>
+                <p className="whitespace-pre-line text-sm leading-relaxed text-[#474269] sm:text-base">
+                  {section.body}
+                </p>
+              </section>
+            ))}
+          </div>
+        )}
         <section className="mt-12" aria-labelledby="related-articles">
           <h2 id="related-articles" className="text-2xl font-medium text-[#0f0b24]">
             Related articles
@@ -128,6 +141,7 @@ export default async function BlogDetailPage({
                   <Image
                     src={related.image}
                     alt=""
+                    unoptimized={related.image.startsWith("/api/blog-cover/")}
                     fill
                     sizes="(max-width: 640px) 100vw, 50vw"
                     className="object-cover"

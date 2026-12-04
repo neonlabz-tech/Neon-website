@@ -15,15 +15,23 @@ export async function POST(request: Request) {
     }
 
     const { name, phone, email, subject, message } = validation.data;
+    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY?.trim();
+    if (!accessKey) {
+      return NextResponse.json(
+        { ok: false, error: "The enquiry form is temporarily unavailable." },
+        { status: 503 }
+      );
+    }
 
     const web3Res = await fetch("https://api.web3forms.com/submit", {
       method: "POST",
+      signal: AbortSignal.timeout(12000),
       headers: {
         "Content-Type": "application/json",
         Accept: "application/json",
       },
       body: JSON.stringify({
-        access_key: "e8a43d04-2b3e-4e5b-a895-e6843121f54c",
+        access_key: accessKey,
         from_name: "NeonLabz Website",
         subject: `[NeonLabz Inquiry] ${subject}`,
         name,
@@ -31,19 +39,19 @@ export async function POST(request: Request) {
         email,
         message: message || "(No message body)",
       }),
-    });
+    }).catch(() => null);
 
-    const web3Data = (await web3Res.json()) as {
+    const web3Data = (await web3Res?.json().catch(() => null)) as {
       success?: boolean;
       message?: string;
-    };
+    } | null | undefined;
 
-    if (!web3Res.ok || !web3Data.success) {
+    if (!web3Res?.ok || web3Data?.success !== true) {
       return NextResponse.json(
         {
           ok: false,
           error:
-            web3Data.message ||
+            web3Data?.message ||
             "Unable to forward email right now. Please contact us via WhatsApp or info@theneonlabz.com.",
         },
         { status: 502 }
