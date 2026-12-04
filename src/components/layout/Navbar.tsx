@@ -7,6 +7,7 @@ import {
   Home,
   Sparkles,
   Layers,
+  Package,
   FolderGit2,
   BookOpen,
   Menu,
@@ -30,6 +31,7 @@ const ICONS = {
   home: Home,
   sparkles: Sparkles,
   services: Layers,
+  products: Package,
   folder: FolderGit2,
   book: BookOpen,
 } as const;
@@ -43,6 +45,11 @@ const SERVICE_DROPDOWN_ICONS = {
 
 export function Navbar() {
   const pathname = usePathname();
+  if (pathname === "/admin" || pathname.startsWith("/admin/")) return null;
+  return <PublicNavbar pathname={pathname} />;
+}
+
+function PublicNavbar({ pathname }: { pathname: string }) {
   const headerRef = useRef<HTMLElement>(null);
   const lastScrollYRef = useRef(0);
 

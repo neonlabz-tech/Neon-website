@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { ROUTES } from "@/constants/navigation";
-import { BLOG_POSTS } from "@/data/blog";
+import { listBlogPosts } from "@/lib/blog-store";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { CtaConnectBanner } from "@/components/sections/shared/CtaConnectBanner";
 
@@ -14,7 +14,10 @@ export const metadata: Metadata = {
     "Engineering articles and software growth insights from Neon Labz.",
 };
 
-export default function BlogPage() {
+export const dynamic = "force-dynamic";
+
+export default async function BlogPage() {
+  const posts = await listBlogPosts();
   return (
     <div className="relative overflow-x-clip bg-white">
       <section className="relative bg-white pt-28 pb-10 sm:pt-36 sm:pb-12">
@@ -33,7 +36,7 @@ export default function BlogPage() {
       <section className="border-y border-[#0f0b24]/[0.06] bg-[#faf9fe] py-12 sm:py-16">
         <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10 2xl:max-w-[1560px]">
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {BLOG_POSTS.map((post) => (
+            {posts.map((post) => (
               <Link
                 key={post.slug}
                 href={`${ROUTES.blog}/${post.slug}`}
@@ -44,6 +47,7 @@ export default function BlogPage() {
                     <Image
                       src={post.image}
                       alt={post.imageAlt}
+                      unoptimized={post.image.startsWith("/api/blog-cover/")}
                       fill
                       sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       className="object-cover transition-transform duration-500 group-hover:scale-105"

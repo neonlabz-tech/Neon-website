@@ -1,9 +1,11 @@
 import type { MetadataRoute } from "next";
 import { ROUTES } from "@/constants/navigation";
 import { PORTFOLIO_ITEMS } from "@/data/portfolio";
-import { BLOG_POSTS } from "@/data/blog";
+import { listBlogPosts } from "@/lib/blog-store";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const dynamic = "force-dynamic";
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://theneonlabz.com";
 
   const staticRoutes = Object.values(ROUTES).map((route) => {
@@ -23,7 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  const blogRoutes = BLOG_POSTS.map((post) => ({
+  const blogRoutes = (await listBlogPosts()).map((post) => ({
     url: `${baseUrl}${ROUTES.blog}/${post.slug}`,
     lastModified: new Date(),
     changeFrequency: "monthly" as const,
