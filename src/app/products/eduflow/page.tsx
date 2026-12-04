@@ -163,7 +163,7 @@ export default function EduFlowPage() {
                 Run your entire tuition institute from one smart platform.
               </p>
               <p className={`${styles.heroReveal} ${styles.delay2} mt-3 max-w-lg text-base leading-relaxed text-[#474269] sm:text-lg`}>
-                Automate QR attendance, track monthly fees, and give admins, teachers, and students their own real-time portal—without spreadsheets.
+                Automate QR attendance, track monthly fees, and give admins, teachers, and students their own real-time portal - without spreadsheets.
               </p>
               <div className={`${styles.heroReveal} ${styles.delay3} mt-6`}>
                 <DemoButton label="Book a Live Demo" />

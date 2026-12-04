@@ -15,7 +15,7 @@ export const MAIN_NAV_LINKS = [
   { label: "Home", href: ROUTES.home, iconName: "home" },
   { label: "About", href: ROUTES.about, iconName: "sparkles" },
   { label: "Services", href: ROUTES.services, iconName: "services" },
-  { label: "Products", href: ROUTES.products, iconName: "products" },
+  // { label: "Products", href: ROUTES.products, iconName: "products" },
   { label: "Portfolio", href: ROUTES.portfolio, iconName: "folder" },
   { label: "Insights", href: ROUTES.blog, iconName: "book" },
 ] as const;

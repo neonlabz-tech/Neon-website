@@ -42,7 +42,7 @@ export function DemoDialog({ children, plans }: { children: ReactNode; plans: st
       name: get("name"),
       email: get("email"),
       phone: get("phone"),
-      subject: selectedPlan ? `EduFlow demo request — ${selectedPlan}` : "EduFlow demo request",
+      subject: selectedPlan ? `EduFlow demo request - ${selectedPlan}` : "EduFlow demo request",
       message: [
         "I'd like an EduFlow demo.",
         institute && `Tuition institute: ${institute}`,
