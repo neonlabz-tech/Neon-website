@@ -70,7 +70,7 @@ export async function saveBlogPost(post: ManagedPost, creating: boolean, cover?:
 export async function deleteBlogPost(post: ManagedPost) {
   const records = blogCollection();
   if (BLOG_POSTS.some(({ slug }) => slug === post.slug)) {
-    await records.replaceOne({ _id: post.slug }, { _id: post.slug, ...post, deleted: true }, { upsert: true });
+    await records.replaceOne({ _id: post.slug }, { ...post, deleted: true }, { upsert: true });
     return;
   }
   await records.deleteOne({ _id: post.slug });
