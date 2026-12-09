@@ -413,7 +413,7 @@ export function HeroSection() {
           >
             <div className="flex items-center justify-between border-b border-white/10 px-5 py-3.5">
               <span className="text-sm font-medium text-white">
-                NeonLabz — {COMPANY_INFO.tagline}
+                NeonLabz - {COMPANY_INFO.tagline}
               </span>
               <button
                 type="button"

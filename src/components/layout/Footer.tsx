@@ -183,7 +183,7 @@ export function Footer() {
             </div>
             <div className="relative mt-3 h-[175px] w-full overflow-hidden rounded-2xl border border-[#0f0b24]/[0.08] bg-white shadow-[0_12px_32px_-12px_rgba(15,11,36,0.08)]">
               <iframe
-                title="Neon Labz Office Location — Jaffna"
+                title="Neon Labz Office Location - Jaffna"
                 src={mapEmbedUrl}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"

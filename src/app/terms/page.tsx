@@ -26,8 +26,8 @@ export default function TermsPage() {
               1. Services &amp; Project Scopes
             </h2>
             <p className="mt-2">
-              All timelines and scope estimates displayed on this website—including
-              interactive project scope estimates—are provided for general planning
+              All timelines and scope estimates displayed on this website-including
+              interactive project scope estimates-are provided for general planning
               purposes. Final deliverables, timelines, and pricing are governed by
               written project agreements between {COMPANY_INFO.legalName} and the
               client.

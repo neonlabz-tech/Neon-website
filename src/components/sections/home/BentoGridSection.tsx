@@ -230,7 +230,7 @@ export function BentoGridSection() {
                 Turn Ideas into Digital Reality
               </h2>
               <p className="mt-1.5 text-sm leading-relaxed text-[#474269]">
-                Type a quick brief above—our engineering team helps plan,
+                Type a quick brief above-our engineering team helps plan,
                 design, build, and launch tailored systems from start to finish.
               </p>
             </div>

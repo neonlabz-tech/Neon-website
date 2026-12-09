@@ -4,7 +4,8 @@ import "./globals.css";
 import { ScrollProgressBar } from "@/components/layout/ScrollProgressBar";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { FloatingWhatsApp } from "@/components/ui/FloatingWhatsApp";
+import { FloatingChatbot } from "@/components/ui/FloatingChatbot";
+import { SnowfallEffect } from "@/components/ui/SnowfallEffect";
 import { COMPANY_INFO } from "@/data/company";
 
 const inter = Inter({
@@ -60,10 +61,11 @@ export default function RootLayout({
     >
       <body className="min-h-screen bg-white text-[#0f0b24] antialiased">
         <ScrollProgressBar />
+        <SnowfallEffect />
         <Navbar />
         <main>{children}</main>
         <Footer />
-        <FloatingWhatsApp />
+        <FloatingChatbot />
       </body>
     </html>
   );

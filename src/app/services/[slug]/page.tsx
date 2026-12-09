@@ -272,7 +272,7 @@ export default async function ServiceDetailPage({
                 {service.offeringsTitle ?? "What We Build"}
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-[#474269] sm:text-base">
-                Structured components tailored to your roadmap—combine full
+                Structured components tailored to your roadmap-combine full
                 delivery or start with the exact modules your team needs first.
               </p>
             </div>

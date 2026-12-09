@@ -50,7 +50,7 @@ export function ScopeEstimatorSection() {
     selectedAddonNames.length > 0
       ? ` + ${selectedAddonNames.join(", ")}`
       : ""
-  } — Est. ${minWeeks}-${maxWeeks} weeks`;
+  } - Est. ${minWeeks}-${maxWeeks} weeks`;
 
   return (
     <section
