@@ -9,7 +9,7 @@ import { ProcessOrbitalSection } from "@/components/sections/home/ProcessOrbital
 import { PortfolioShowcaseSection } from "@/components/sections/home/PortfolioShowcaseSection";
 import { TestimonialsSection } from "@/components/sections/home/TestimonialsSection";
 import { WhyChooseRadialSection } from "@/components/sections/home/WhyChooseRadialSection";
-import { FaqAccordionSection } from "@/components/sections/home/FaqAccordionSection";
+// import { FaqAccordionSection } from "@/components/sections/home/FaqAccordionSection";
 import { CtaConnectBanner } from "@/components/sections/shared/CtaConnectBanner";
 
 export default function HomePage() {
@@ -25,7 +25,7 @@ export default function HomePage() {
       <PortfolioShowcaseSection />
       <TestimonialsSection />
       <WhyChooseRadialSection />
-      <FaqAccordionSection />
+      {/* <FaqAccordionSection /> */}
       <CtaConnectBanner />
     </>
   );

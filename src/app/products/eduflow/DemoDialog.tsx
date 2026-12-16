@@ -6,7 +6,7 @@ import { ActionPill } from "@/components/ui/ActionPill";
 import type { ContactPayload } from "@/types";
 
 const OpenDemo = createContext<((plan?: string) => void) | null>(null);
-const fieldStyle = "w-full rounded-xl border border-[#0f0b24]/15 bg-[#faf9fe] px-3 py-2.5 text-sm text-[#0f0b24] focus-visible:outline-2 focus-visible:outline-[#6d3fea]";
+const fieldStyle = "w-full rounded-xl border border-[#0f0b24]/15 bg-[#faf9fe] px-3 py-2.5 text-sm text-[#0f0b24] placeholder:font-normal placeholder:text-[#645e8a] focus-visible:outline-2 focus-visible:outline-[#6d3fea]";
 
 export function DemoButton({ plan, label = "Request a demo" }: { plan?: string; label?: string }) {
   const openDemo = useContext(OpenDemo);
@@ -101,10 +101,10 @@ export function DemoDialog({ children, plans }: { children: ReactNode; plans: st
           ) : (
             <form method="post" onSubmit={submit} className="mt-5 space-y-4">
               <fieldset disabled={status === "sending"} className="grid gap-4 text-sm font-medium text-[#0f0b24] sm:grid-cols-2">
-                <label className="grid gap-1.5">Full name<input className={fieldStyle} name="name" autoComplete="name" maxLength={120} required /></label>
-                <label className="grid gap-1.5">Email<input className={fieldStyle} name="email" type="email" autoComplete="email" maxLength={254} required /></label>
-                <label className="grid gap-1.5">Phone<input className={fieldStyle} name="phone" type="tel" autoComplete="tel" maxLength={32} required /></label>
-                <label className="grid gap-1.5">Tuition institute (optional)<input className={fieldStyle} name="institute" autoComplete="organization" maxLength={160} /></label>
+                <label className="grid gap-1.5">Full name<input className={fieldStyle} name="name" autoComplete="name" placeholder="Your full name" maxLength={120} required /></label>
+                <label className="grid gap-1.5">Email<input className={fieldStyle} name="email" type="email" autoComplete="email" placeholder="you@institute.com" maxLength={254} required /></label>
+                <label className="grid gap-1.5">Phone<input className={fieldStyle} name="phone" type="tel" autoComplete="tel" placeholder="+94 7X XXX XXXX" maxLength={32} required /></label>
+                <label className="grid gap-1.5">Tuition institute (optional)<input className={fieldStyle} name="institute" autoComplete="organization" placeholder="e.g. Apex Academy" maxLength={160} /></label>
                 <label className="grid gap-1.5 sm:col-span-2">
                   Plan of interest
                   <select className={fieldStyle} name="plan" value={plan} onChange={(event) => setPlan(event.target.value)}>
@@ -112,7 +112,7 @@ export function DemoDialog({ children, plans }: { children: ReactNode; plans: st
                     {plans.map((name) => <option key={name} value={name}>{name}</option>)}
                   </select>
                 </label>
-                <label className="grid gap-1.5 sm:col-span-2">Your questions (optional)<textarea className={fieldStyle} name="notes" rows={3} maxLength={2000} /></label>
+                <label className="grid gap-1.5 sm:col-span-2">Your questions (optional)<textarea className={fieldStyle} name="notes" rows={3} placeholder="Tell us about your student count, branches, or any questions..." maxLength={2000} /></label>
               </fieldset>
               {error && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-800" role="alert">{error}</p>}
               <ActionPill type="submit" label={status === "sending" ? "Sending…" : "Send demo request"} disabled={status === "sending"} />

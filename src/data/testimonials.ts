@@ -39,4 +39,28 @@ export const CLIENT_TESTIMONIALS: TestimonialItem[] = [
     quote:
       "Very good service and friendly staff. I had a great experience here. Highly recommended!",
   },
+  {
+    id: "client-r-h",
+    client: "r********h",
+    rating: 5,
+    projectType: "Custom Web Application",
+    quote:
+      "NeonLabz delivered our web application right on schedule with clean design and reliable performance. Communication throughout the build was effortless and transparent.",
+  },
+  {
+    id: "client-k-n",
+    client: "k*******n",
+    rating: 5,
+    projectType: "POS & Inventory System",
+    quote:
+      "Switching to the custom system built by NeonLabz saved our team hours every week. Their support team is always quick to respond whenever we need an update.",
+  },
+  {
+    id: "client-s-a",
+    client: "s******a",
+    rating: 5,
+    projectType: "UI/UX & Brand Website",
+    quote:
+      "Impressed by the attention to detail and modern look they gave our online presence. Our customers love how fast and easy the new site is to use.",
+  },
 ];

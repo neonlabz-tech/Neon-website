@@ -4,6 +4,7 @@ export const ROUTES = {
   services: "/services",
   products: "/products",
   eduflow: "/products/eduflow",
+  suvaiMenu: "/products/suvai-menu",
   portfolio: "/portfolio",
   blog: "/blog",
   contact: "/contact",
@@ -17,7 +18,7 @@ export const MAIN_NAV_LINKS = [
   { label: "Services", href: ROUTES.services, iconName: "services" },
   // { label: "Products", href: ROUTES.products, iconName: "products" },
   { label: "Portfolio", href: ROUTES.portfolio, iconName: "folder" },
-  { label: "Insights", href: ROUTES.blog, iconName: "book" },
+  // { label: "Insights", href: ROUTES.blog, iconName: "book" },
 ] as const;
 
 export const NAV_FEATURED_SERVICES = [
@@ -52,7 +53,7 @@ export const FOOTER_NAVIGATE_LINKS = [
   { label: "About Us", href: ROUTES.about },
   { label: "Services", href: ROUTES.services },
   { label: "Portfolio", href: ROUTES.portfolio },
-  { label: "Insights", href: ROUTES.blog },
+  // { label: "Insights", href: ROUTES.blog },
 ] as const;
 
 export const FOOTER_SOLUTION_LINKS = [

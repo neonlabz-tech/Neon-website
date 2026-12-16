@@ -8,7 +8,6 @@ import {
 } from "@/constants/navigation";
 import { COMPANY_INFO } from "@/data/company";
 import { BrandLogo } from "@/components/ui/BrandLogo";
-import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 
 function SocialLogo({ name }: { name: string }) {
   switch (name) {
@@ -116,17 +115,6 @@ export function Footer() {
                   {COMPANY_INFO.phone}
                 </a>
               </div>
-              <div className="pt-1">
-                <a
-                  href={COMPANY_INFO.whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="ios-glass-btn-mint inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium text-[#0c7a56]"
-                >
-                  <WhatsAppIcon className="h-3.5 w-3.5" />
-                  <span>Connect on WhatsApp</span>
-                </a>
-              </div>
             </div>
           </div>
 
@@ -183,7 +171,7 @@ export function Footer() {
             </div>
             <div className="relative mt-3 h-[175px] w-full overflow-hidden rounded-2xl border border-[#0f0b24]/[0.08] bg-white shadow-[0_12px_32px_-12px_rgba(15,11,36,0.08)]">
               <iframe
-                title="Neon Labz Office Location — Jaffna"
+                title="Neon Labz Office Location - Jaffna"
                 src={mapEmbedUrl}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
