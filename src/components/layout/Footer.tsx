@@ -8,7 +8,6 @@ import {
 } from "@/constants/navigation";
 import { COMPANY_INFO } from "@/data/company";
 import { BrandLogo } from "@/components/ui/BrandLogo";
-import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 
 function SocialLogo({ name }: { name: string }) {
   switch (name) {
@@ -114,17 +113,6 @@ export function Footer() {
                   className="transition-colors hover:text-[#6d3fea]"
                 >
                   {COMPANY_INFO.phone}
-                </a>
-              </div>
-              <div className="pt-1">
-                <a
-                  href={COMPANY_INFO.whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="ios-glass-btn-mint inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium text-[#0c7a56]"
-                >
-                  <WhatsAppIcon className="h-3.5 w-3.5" />
-                  <span>Connect on WhatsApp</span>
                 </a>
               </div>
             </div>
