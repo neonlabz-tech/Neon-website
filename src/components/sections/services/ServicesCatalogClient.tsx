@@ -71,12 +71,12 @@ const MOBILE_FAN_PRESETS_PAIR: FanPreset[] = [
 ];
 
 const STACK_BACKING_CLASSES = [
-  "bg-white border-[#0f0b24]/20 shadow-[0_20px_48px_-14px_rgba(15,11,36,0.16)]",
-  "bg-[#faf9fe] border-[#0f0b24]/[0.18] shadow-[0_14px_34px_-14px_rgba(15,11,36,0.12)]",
-  "bg-[#f6f4fc] border-[#0f0b24]/[0.18] shadow-[0_14px_34px_-14px_rgba(15,11,36,0.12)]",
-  "bg-[#f4f7fd] border-[#0f0b24]/[0.18] shadow-[0_14px_34px_-14px_rgba(15,11,36,0.12)]",
-  "bg-[#f3fbf7] border-[#0f0b24]/[0.18] shadow-[0_14px_34px_-14px_rgba(15,11,36,0.12)]",
-  "bg-[#f8f5fe] border-[#0f0b24]/[0.18] shadow-[0_14px_34px_-14px_rgba(15,11,36,0.12)]",
+  "bg-white/32 border-white/90 backdrop-blur-2xl shadow-[0_26px_58px_-16px_rgba(79,40,201,0.24)]",
+  "bg-[#f3ebff]/28 border-white/85 backdrop-blur-2xl shadow-[0_20px_44px_-14px_rgba(79,40,201,0.2)]",
+  "bg-[#eae0ff]/26 border-white/80 backdrop-blur-2xl shadow-[0_20px_44px_-14px_rgba(79,40,201,0.2)]",
+  "bg-[#e6e4ff]/24 border-white/80 backdrop-blur-2xl shadow-[0_20px_44px_-14px_rgba(79,40,201,0.2)]",
+  "bg-[#f0e4ff]/24 border-white/80 backdrop-blur-2xl shadow-[0_20px_44px_-14px_rgba(79,40,201,0.2)]",
+  "bg-[#f6efff]/26 border-white/85 backdrop-blur-2xl shadow-[0_20px_44px_-14px_rgba(79,40,201,0.2)]",
 ];
 
 // Hold the stacked deck pinned briefly after reaching it before separating smoothly
@@ -344,15 +344,38 @@ export function ServicesCatalogClient() {
     });
   };
 
+  const handleCardPointerMove = (e: React.PointerEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+    e.currentTarget.style.setProperty("--my", `${e.clientY - rect.top}px`);
+  };
+
   return (
-    <section id="service-catalog" className="bg-white pt-4 pb-12 sm:pt-6 sm:pb-16">
-      <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10 2xl:max-w-[1560px]">
+    <section
+      id="service-catalog"
+      className="relative bg-[linear-gradient(180deg,#fcfaff_0%,#f7f3ff_34%,#fbf9ff_70%,#faf9fe_100%)] pt-4 pb-12 sm:pt-6 sm:pb-16"
+    >
+      {/* Ambient Light Pastel Lavender Mesh Backdrop (overflow-hidden kept here so sticky works) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+      >
+        <div className="absolute inset-0 bg-[radial-gradient(rgba(109,63,234,0.08)_1px,transparent_1px)] [background-size:28px_28px] opacity-45 [mask-image:linear-gradient(180deg,black_0%,black_78%,transparent_100%)]" />
+        <div className="animate-liquid-mesh absolute -top-24 -left-24 h-[460px] w-[460px] rounded-full bg-[radial-gradient(circle,rgba(109,63,234,0.16)_0%,rgba(139,92,246,0.06)_48%,transparent_72%)] blur-3xl sm:h-[560px] sm:w-[560px]" />
+        <div className="animate-liquid-mesh-slow absolute top-12 -right-28 h-[480px] w-[480px] rounded-full bg-[radial-gradient(circle,rgba(168,85,247,0.15)_0%,rgba(192,132,252,0.06)_48%,transparent_72%)] blur-3xl sm:h-[600px] sm:w-[600px]" />
+        <div className="animate-liquid-mesh absolute top-[22%] left-1/2 h-[520px] w-[760px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(121,117,255,0.18)_0%,rgba(140,43,255,0.08)_46%,transparent_72%)] blur-3xl" />
+        <div className="animate-liquid-mesh-slow absolute bottom-[26%] -left-24 h-[440px] w-[440px] rounded-full bg-[radial-gradient(circle,rgba(109,63,234,0.14)_0%,rgba(167,139,250,0.06)_50%,transparent_72%)] blur-3xl sm:h-[540px] sm:w-[540px]" />
+        <div className="animate-liquid-mesh absolute bottom-[12%] -right-20 h-[460px] w-[460px] rounded-full bg-[radial-gradient(circle,rgba(140,43,255,0.14)_0%,rgba(121,117,255,0.06)_50%,transparent_72%)] blur-3xl sm:h-[560px] sm:w-[560px]" />
+        <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#faf9fe] to-transparent" />
+      </div>
+
+      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10 2xl:max-w-[1560px]">
         {/* Two-Heading Segmented Switcher */}
         <div className="flex justify-center">
           <div
             role="tablist"
             aria-label="Service Categories"
-            className="ios-glass-bar inline-flex items-center gap-1.5 rounded-full p-1.5"
+            className="ios-liquid-pill inline-flex items-center gap-1.5 rounded-full p-1.5"
           >
             {SERVICE_CATEGORIES.map((category) => {
               const Icon = CATEGORY_ICONS[category.id];
@@ -413,19 +436,28 @@ export function ServicesCatalogClient() {
                       >
                         <article
                           id={service.id}
+                          onPointerMove={
+                            isBuriedInDeck ? undefined : handleCardPointerMove
+                          }
                           onClick={(e) => {
                             if (isBuriedInDeck) {
                               e.preventDefault();
                               spreadCardsOnScroll();
                             }
                           }}
-                          className={`glass-card isolate group relative flex h-full scroll-mt-28 flex-col justify-between overflow-hidden rounded-3xl !border-[1.5px] !border-white/70 !bg-white/75 p-4 shadow-[0_14px_36px_-14px_rgba(15,11,36,0.12),inset_0_1px_0_rgba(255,255,255,0.85)] backdrop-blur-2xl transition-[border-color,box-shadow,transform,background-color] duration-300 dark:!border-white/25 dark:!bg-white/[0.06] sm:p-7 lg:p-8 ${
+                          className={`ios-liquid-glass-card isolate group relative flex h-full scroll-mt-28 flex-col justify-between overflow-hidden rounded-3xl p-4 transition-[border-color,box-shadow,transform,background] duration-300 sm:p-7 lg:p-8 ${
                             isBuriedInDeck
                               ? "cursor-pointer"
-                              : "hover:-translate-y-1 hover:!border-[#8c2bff]/75 hover:!bg-white/90 hover:shadow-[0_0_34px_-4px_rgba(140,43,255,0.45),0_20px_44px_-14px_rgba(109,63,234,0.28)] dark:hover:!bg-white/[0.1]"
+                              : "ios-liquid-glass-card-interactive hover:-translate-y-1.5"
                           }`}
                         >
-                          {/* Solid card plate active only while stacked in the fanned deck */}
+                          {/* Top specular glass reflection sheen */}
+                          <div
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-white/45 via-white/10 to-transparent"
+                          />
+
+                          {/* Frosted glass plate active only while stacked in the fanned deck */}
                           <div
                             ref={(el) => {
                               backingRefs.current[index] = el;
@@ -438,13 +470,13 @@ export function ServicesCatalogClient() {
                             ref={(el) => {
                               contentRefs.current[index] = el;
                             }}
-                            className="flex h-full flex-col justify-between"
+                            className="relative z-10 flex h-full flex-col justify-between"
                           >
                             <div>
                               {/* Top visual header row */}
                               <div className="flex items-start justify-between gap-3 sm:gap-4">
                                 <div className="flex items-center gap-3 sm:gap-3.5">
-                                  <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-xl border border-[#0f0b24]/[0.08] bg-[#f6f4fc] sm:h-14 sm:w-14 sm:rounded-2xl">
+                                  <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-xl border border-white/80 bg-white/60 shadow-sm sm:h-14 sm:w-14 sm:rounded-2xl">
                                     <Image
                                       src={service.image}
                                       alt={service.title}
@@ -453,7 +485,7 @@ export function ServicesCatalogClient() {
                                       className="object-cover transition-transform duration-500 group-hover:scale-105"
                                     />
                                   </div>
-                                  <span className="rounded-full border border-[#0f0b24]/[0.08] bg-[#faf9fe] px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.16em] text-[#5b2ee0] sm:px-3 sm:py-1 sm:text-[11px] sm:tracking-[0.2em]">
+                                  <span className="ios-liquid-pill rounded-full px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.16em] text-[#5b2ee0] sm:px-3 sm:py-1 sm:text-[11px] sm:tracking-[0.2em]">
                                     {service.eyebrow}
                                   </span>
                                 </div>
@@ -480,7 +512,7 @@ export function ServicesCatalogClient() {
                               </p>
 
                               {/* Structured Key Capabilities */}
-                              <ul className="mt-3 space-y-1.5 border-t border-[#0f0b24]/[0.08] pt-3 sm:mt-5 sm:space-y-2.5 sm:pt-5">
+                              <ul className="mt-3 space-y-1.5 border-t border-[#5b2ee0]/[0.12] pt-3 sm:mt-5 sm:space-y-2.5 sm:pt-5">
                                 {service.offerings.map((offering) => (
                                   <li
                                     key={offering.title}
@@ -504,7 +536,7 @@ export function ServicesCatalogClient() {
                                 {service.techTags.slice(0, 4).map((tag) => (
                                   <span
                                     key={tag}
-                                    className="rounded-full border border-[#0f0b24]/[0.08] bg-[#faf9fe] px-2 py-0.5 text-[10px] font-medium text-[#474269] sm:px-2.5 sm:text-[11px]"
+                                    className="ios-liquid-pill rounded-full px-2 py-0.5 text-[10px] font-medium text-[#474269] sm:px-2.5 sm:text-[11px]"
                                   >
                                     {tag}
                                   </span>
@@ -513,7 +545,7 @@ export function ServicesCatalogClient() {
                             </div>
 
                             {/* Footer Action Row */}
-                            <div className="mt-3 flex flex-wrap items-center justify-between gap-2.5 border-t border-[#0f0b24]/[0.08] pt-3 sm:mt-7 sm:gap-3 sm:pt-5">
+                            <div className="mt-3 flex flex-wrap items-center justify-between gap-2.5 border-t border-[#5b2ee0]/[0.12] pt-3 sm:mt-7 sm:gap-3 sm:pt-5">
                               <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#5b2ee0] transition-colors group-hover:text-[#0f0b24] sm:gap-2 sm:text-sm">
                                 <span>Explore Details</span>
                                 <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1 sm:h-4 sm:w-4" />
@@ -545,7 +577,7 @@ export function ServicesCatalogClient() {
                   <button
                     type="button"
                     onClick={spreadCardsOnScroll}
-                    className="ios-glass-btn inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-medium text-[#474269]"
+                    className="ios-liquid-pill inline-flex cursor-pointer items-center gap-2 rounded-full px-4 py-1.5 text-xs font-medium text-[#474269] transition-all duration-200 hover:scale-[1.03] hover:text-[#0f0b24]"
                   >
                     <span>
                       Scroll to separate all {visibleServices.length} services

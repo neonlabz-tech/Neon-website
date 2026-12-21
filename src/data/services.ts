@@ -40,7 +40,7 @@ export const CORE_SERVICES: ServiceItem[] = [
       "We craft fast, trustworthy online stores combining intuitive product discovery, local and global payment gateways, real-time stock control, and conversion-tuned checkout flows.",
     description:
       "We build secure and scalable online stores with payment gateway integration, product management, and optimized performance to maximize conversions and sales.",
-    image: "/images/services/ecommerce.jpg",
+    image: "/images/services/ecommerce-solutions.webp",
     highlights: [
       "Seamless checkout & payment gateway integration",
       "Real-time inventory, order & catalog management",
@@ -141,7 +141,7 @@ export const CORE_SERVICES: ServiceItem[] = [
       "From conversion-focused corporate websites and WordPress builds to custom React & Next.js web applications, relational databases, and API integrations, we engineer scalable web platforms built for speed, security, and business growth.",
     description:
       "Fast, responsive websites, custom web portals, and scalable APIs engineered for performance, security, and business growth.",
-    image: "/images/services/mobile-web.jpg",
+    image: "/images/services/website-development.webp",
     highlights: [
       "High-performance responsive websites & WordPress / CMS builds",
       "Custom web applications, portals, dashboards & API integrations",
@@ -243,7 +243,7 @@ export const CORE_SERVICES: ServiceItem[] = [
       "We design and engineer high-performance cross-platform iOS and Android mobile apps from unified codebases - tailored for touch, smooth 60fps animations, and offline reliability.",
     description:
       "User-friendly mobile experiences designed to delight customers and accelerate your product adoption across iOS and Android.",
-    image: "/images/services/mobile-web.jpg",
+    image: "/images/services/mobile-applications.webp",
     highlights: [
       "Cross-platform iOS and Android mobile applications",
       "Native-grade 60fps touch gestures & smooth UI",
@@ -343,7 +343,7 @@ export const CORE_SERVICES: ServiceItem[] = [
       "We help founders and enterprises turn product concepts into resilient, subscription-ready SaaS platforms with clean tenant isolation, billing automation, and live analytics.",
     description:
       "We develop scalable SaaS applications tailored to your business, ensuring secure architecture, easy access, and efficient performance.",
-    image: "/images/services/saas.jpg",
+    image: "/images/services/saas-solutions.webp",
     highlights: [
       "Modular multi-tenant cloud architecture",
       "Role-based access control & subscription workflows",
@@ -443,7 +443,7 @@ export const CORE_SERVICES: ServiceItem[] = [
       "Replace disconnected spreadsheets and manual approvals with custom ERP and CRM platforms tailored around how your sales, inventory, finance, and service teams actually operate.",
     description:
       "We create customized ERP and CRM systems to streamline operations, improve customer management, and enhance business efficiency.",
-    image: "/images/services/erp-crm.jpg",
+    image: "/images/services/erp-crm-solutions.webp",
     highlights: [
       "Custom workflows matching your exact operations",
       "Centralized customer pipelines & inventory sync",
@@ -543,7 +543,7 @@ export const CORE_SERVICES: ServiceItem[] = [
       "Deploy, scale, and safeguard critical applications with automated cloud pipelines, encrypted backups, proactive monitoring, and zero-downtime disaster recovery strategies.",
     description:
       "We provide reliable cloud solutions to manage, store, and scale your applications, ensuring security, flexibility, and high performance.",
-    image: "/images/services/cloud.jpg",
+    image: "/images/services/cloud-solutions.webp",
     highlights: [
       "High-availability deployment & auto-scaling",
       "Automated data backup and disaster recovery",
@@ -643,7 +643,7 @@ export const CORE_SERVICES: ServiceItem[] = [
       "Protect user trust and accelerate confident releases with structured functional testing, cross-device compatibility checks, security reviews, and repeatable QA automation.",
     description:
       "Our quality assurance team ensures your applications and systems are reliable, bug-free, and perform optimally across all platforms.",
-    image: "/images/services/qa-testing.jpg",
+    image: "/images/services/qa-testing-services.webp",
     highlights: [
       "End-to-end functional & cross-device testing",
       "Performance, load & security vulnerability checks",
@@ -743,7 +743,7 @@ export const CORE_SERVICES: ServiceItem[] = [
       "We design accessible, human-centered UI/UX interfaces and tokenized Figma design systems that turn complex digital products into effortless, high-converting customer experiences.",
     description:
       "User-centric wireframes, prototypes, and high-fidelity design systems built for effortless adoption and intuitive digital experiences.",
-    image: "/images/services/ui-ux-design.jpg",
+    image: "/images/services/ui-ux-design.webp",
     highlights: [
       "User-first wireframes, prototypes & design systems",
       "Interactive Figma prototypes for rapid validation",
@@ -843,7 +843,7 @@ export const CORE_SERVICES: ServiceItem[] = [
       "We shape memorable brand strategies, cohesive logo systems, color palettes, and brand guidelines that make your company unmistakable in competitive markets.",
     description:
       "Distinct logo marks, typography systems, and cohesive brand guidelines that make your company unmistakable in competitive markets.",
-    image: "/images/services/ui-ux-design.jpg",
+    image: "/images/services/brand-identity.webp",
     highlights: [
       "Consistent visual identity & brand guidelines",
       "Custom logo systems, monograms & typography scales",
@@ -943,7 +943,7 @@ export const CORE_SERVICES: ServiceItem[] = [
       "We shape memorable brand strategies, cohesive visual and graphic systems, and friction-free digital product UI/UX that earn instant trust across every screen and touchpoint.",
     description:
       "We craft unique brand identities and intuitive UI/UX designs that deliver seamless experiences, strengthen your brand, and engage your audience.",
-    image: "/images/services/ui-ux-design.jpg",
+    image: "/images/services/branding-ui-ux-design.webp",
     highlights: [
       "Consistent visual identity & brand guidelines",
       "User-first wireframes, prototypes & design systems",
@@ -1043,7 +1043,7 @@ export const CORE_SERVICES: ServiceItem[] = [
       "Turn attention into measurable business pipeline through search visibility, engaging creative content, targeted social campaigns, and disciplined conversion optimization.",
     description:
       "We offer full-service digital marketing including SEO, social media campaigns, paid ads, and content strategies to grow your online presence and generate leads.",
-    image: "/images/services/digital-marketing.jpg",
+    image: "/images/services/digital-marketing-solutions.webp",
     highlights: [
       "Technical & on-page SEO for organic discovery",
       "Targeted social media & paid ad campaigns",
@@ -1143,7 +1143,7 @@ export const CORE_SERVICES: ServiceItem[] = [
       "Combine technical Search Engine Optimization (SEO) with Answer Engine Optimization (AEO) so your brand dominates traditional search results and AI-powered answers like ChatGPT, Perplexity, and Google AI Overviews.",
     description:
       "We optimize your site for both traditional search engines (SEO) and AI answer engines (AEO) using structured schema, entity clarity, and high-intent content.",
-    image: "/images/services/digital-marketing.jpg",
+    image: "/images/services/seo-aeo-optimization.webp",
     highlights: [
       "Technical SEO, Core Web Vitals & crawl architecture",
       "AEO structured data, JSON-LD schema & entity optimization",

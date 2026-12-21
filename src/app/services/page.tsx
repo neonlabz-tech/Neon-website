@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 export default function ServicesPage() {
   return (
     <div className="relative overflow-x-clip bg-white">
-      <section className="relative bg-white pt-24 pb-3 sm:pt-28 sm:pb-4">
+      <section className="relative bg-[#fcfaff] pt-24 pb-3 sm:pt-28 sm:pb-4">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-0 h-[400px] bg-[radial-gradient(ellipse_62%_46%_at_50%_30%,rgba(109,63,234,0.06)_0%,rgba(140,43,255,0.02)_46%,transparent_74%)] sm:h-[460px]"

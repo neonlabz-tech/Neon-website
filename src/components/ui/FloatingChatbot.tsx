@@ -1,10 +1,14 @@
 "use client";
 
 import React, { useEffect, useRef, useState, type FormEvent } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { Bot, RotateCcw, Send, Sparkles, X } from "lucide-react";
+import { RotateCcw, Send, Sparkles, X } from "lucide-react";
 import { COMPANY_INFO, FAQS } from "@/data/company";
 import { ROUTES } from "@/constants/navigation";
+import styles from "./FloatingChatbot.module.css";
+
+const avatar = "/images/brand/neon-chatbot-avatar.png";
 
 interface ChatMessage {
   id: string;
@@ -16,7 +20,7 @@ interface ChatMessage {
 const INITIAL_MESSAGE: ChatMessage = {
   id: "welcome",
   sender: "bot",
-  text: "Hi! I'm the Neon Labz assistant. Tap any FAQ below or type your question.",
+  text: "Hi! How can I help? Choose an FAQ below or type your question.",
 };
 
 const STOP_WORDS = new Set([
@@ -105,9 +109,12 @@ function findFaqReply(input: string): { text: string; showContactLink?: boolean 
 
 export function FloatingChatbot() {
   const [isOpen, setIsOpen] = useState(false);
-  const [isHovered, setIsHovered] = useState(false);
   const [input, setInput] = useState("");
   const [messages, setMessages] = useState<ChatMessage[]>([INITIAL_MESSAGE]);
+  const askedQuestions = new Set(
+    messages.filter((message) => message.sender === "user").map((message) => message.text.toLowerCase())
+  );
+  const remainingFaqs = FAQS.filter(({ question }) => !askedQuestions.has(question.toLowerCase()));
   const endRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const nextIdRef = useRef(0);
@@ -175,7 +182,7 @@ export function FloatingChatbot() {
           <div className="flex items-center justify-between gap-3 bg-gradient-to-r from-[#4f28c9] via-[#6d3fea] to-[#8c2bff] px-4 py-3.5 text-white">
             <div className="flex items-center gap-2.5">
               <span className="flex size-9 items-center justify-center rounded-full bg-white/15 ring-1 ring-white/25">
-                <Bot className="size-5" aria-hidden="true" />
+                <Image src={avatar} alt="" width={34} height={34} className="size-[34px] object-contain" />
               </span>
               <div>
                 <h2 className="text-sm font-semibold tracking-[-0.01em]">
@@ -209,7 +216,7 @@ export function FloatingChatbot() {
           </div>
 
           {/* Messages */}
-          <div className="flex-1 space-y-3 overflow-y-auto bg-[#faf9fe] px-4 py-3.5">
+          <div className="min-h-0 flex-1 space-y-3 overflow-y-auto bg-[#faf9fe] px-4 py-3.5">
             {messages.map((msg) => (
               <div
                 key={msg.id}
@@ -237,13 +244,13 @@ export function FloatingChatbot() {
             ))}
 
             {/* Quick FAQ suggestions */}
-            <div className="pt-1">
+            {remainingFaqs.length > 0 && <div className="pt-1">
               <p className="mb-2 flex items-center gap-1 text-[11px] font-semibold tracking-[0.06em] text-[#54476d] uppercase">
                 <Sparkles className="size-3 text-[#6d3fea]" aria-hidden="true" />
                 Frequently Asked Questions
               </p>
               <div className="flex flex-wrap gap-1.5">
-                {FAQS.map((faq) => (
+                {remainingFaqs.map((faq) => (
                   <button
                     key={faq.question}
                     type="button"
@@ -254,7 +261,7 @@ export function FloatingChatbot() {
                   </button>
                 ))}
               </div>
-            </div>
+            </div>}
             <div ref={endRef} />
           </div>
 
@@ -290,36 +297,28 @@ export function FloatingChatbot() {
         onClick={() => setIsOpen((prev) => !prev)}
         aria-expanded={isOpen}
         aria-label={isOpen ? "Close Neon Labz FAQ chatbot" : "Open Neon Labz FAQ chatbot"}
-        onMouseEnter={() => setIsHovered(true)}
-        onMouseLeave={() => setIsHovered(false)}
-        className="group relative flex h-14 w-14 cursor-pointer items-center justify-center rounded-full bg-gradient-to-tr from-[#5b2ee0] via-[#6d3fea] to-[#9b5cff] text-white shadow-[0_10px_28px_-4px_rgba(109,63,234,0.52)] transition-all duration-300 hover:scale-110 hover:shadow-[0_12px_36px_-2px_rgba(109,63,234,0.68)] active:scale-95 sm:h-15 sm:w-15"
+        className={`${styles.launcher} relative flex cursor-pointer items-center justify-center text-white transition-transform duration-200 motion-safe:hover:scale-105 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9b5cff] ${
+          isOpen
+            ? "size-14 rounded-full bg-gradient-to-tr from-[#5b2ee0] to-[#9b5cff] shadow-lg sm:size-15"
+            : "size-28 rounded-3xl sm:size-32"
+        }`}
       >
-        {!isOpen ? (
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 -z-10 animate-ping rounded-full bg-[#6d3fea]/35 opacity-75"
-          />
-        ) : null}
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute -inset-1 -z-10 rounded-full bg-[#6d3fea]/30 blur-md transition-opacity duration-300 group-hover:bg-[#6d3fea]/50"
-        />
-
         {isOpen ? (
-          <X className="h-6 w-6 transition-transform duration-300 group-hover:scale-105" aria-hidden="true" />
+          <Image src={avatar} alt="" width={56} height={56} className="size-[92%] object-contain" />
         ) : (
-          <Bot className="h-7 w-7 drop-shadow-sm transition-transform duration-300 group-hover:scale-105" aria-hidden="true" />
+          <>
+            <span aria-hidden="true" className="pointer-events-none absolute inset-x-5 bottom-3 h-5 rounded-full bg-[#713eff]/55 blur-lg" />
+            <span aria-hidden="true" className={`${styles.mascot} relative block size-full drop-shadow-[0_6px_10px_rgba(46,18,104,0.35)]`} />
+          </>
         )}
 
         {!isOpen ? (
           <span
             role="tooltip"
-            className={`pointer-events-none absolute right-full mr-3.5 hidden items-center whitespace-nowrap rounded-full border border-white/20 bg-[#0f0b24]/90 px-3.5 py-1.5 text-xs font-semibold text-white shadow-xl backdrop-blur-md transition-all duration-300 sm:inline-flex ${
-              isHovered ? "translate-x-0 opacity-100" : "translate-x-2 opacity-0"
-            }`}
+            className={`${styles.greeting} pointer-events-none absolute right-[85%] inline-flex items-center whitespace-nowrap rounded-full border border-white/20 bg-[#0f0b24]/90 px-3.5 py-1.5 text-xs font-semibold text-white shadow-xl backdrop-blur-md`}
           >
-            <span className="mr-1.5 h-2 w-2 animate-pulse rounded-full bg-[#9b5cff]" />
-            Ask FAQ Assistant
+            <span className="mr-1.5 h-2 w-2 rounded-full bg-[#9b5cff]" />
+            Hi! How can I help?
           </span>
         ) : null}
       </button>

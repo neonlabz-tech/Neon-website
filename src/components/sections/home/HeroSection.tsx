@@ -138,7 +138,10 @@ export function HeroSection() {
 
       <div className="relative z-10 mx-auto my-auto flex w-full max-w-[1440px] flex-1 flex-col justify-center px-4 py-6 text-center sm:px-6 sm:py-8 lg:px-10 2xl:max-w-[1560px]">
         <div>
-          <Eyebrow label={COMPANY_INFO.tagline} />
+          <Eyebrow
+            label={COMPANY_INFO.tagline}
+            className="!text-xs !font-extrabold sm:!text-sm"
+          />
 
           <h1 className="mx-auto mt-4 max-w-4xl text-[36px] font-bold leading-[1.05] tracking-[-0.04em] text-white sm:mt-5 sm:text-5xl md:text-6xl lg:text-[66px] xl:max-w-5xl xl:text-[74px]">
             Innovative IT Solutions for{" "}

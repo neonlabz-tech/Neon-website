@@ -1,0 +1,109 @@
+.mascot {
+  background-image: url("/images/brand/neon-chatbot-wave.png");
+  background-repeat: no-repeat;
+  background-position: left top;
+  background-size: 200% 200%;
+}
+
+.launcher {
+  --wave-cycle: 9s;
+}
+
+.greeting {
+  opacity: 0;
+  visibility: hidden;
+  transform-origin: right center;
+}
+
+.launcher:is(:hover, :focus-visible) .greeting {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mascot {
+    animation: wave var(--wave-cycle) steps(1, end) infinite;
+  }
+
+  .greeting {
+    animation: wave-greeting var(--wave-cycle) ease-out infinite;
+  }
+
+  .mascot::before,
+  .mascot::after {
+    position: absolute;
+    width: 7%;
+    height: 8.5%;
+    transform: translate(-50%, -50%) rotate(-5deg);
+    border-radius: 45%;
+    background: #191535;
+    box-shadow: 0 0 3px #191535;
+    content: "";
+    opacity: 0;
+    background-image: radial-gradient(ellipse at center, #df83ff 0 35%, transparent 43%);
+    background-size: 100% 32%;
+    background-position: center;
+    background-repeat: no-repeat;
+    animation: blink var(--wave-cycle) steps(1, end) infinite;
+  }
+
+  .mascot::before {
+    top: 28.8%;
+    left: 43.6%;
+  }
+
+  .mascot::after {
+    top: 27.1%;
+    left: 60.2%;
+  }
+}
+
+@keyframes wave-greeting {
+  0%, 5.99%, 24%, 100% {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(4px) scale(0.92);
+  }
+
+  6% {
+    opacity: 0;
+    visibility: visible;
+    transform: translateX(4px) scale(0.92);
+  }
+
+  8% {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1.04);
+  }
+
+  9.5%, 22% {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+  }
+}
+
+@keyframes blink {
+  0%, 40%, 74%, 100% { opacity: 0; }
+  38.5%, 72.5% { opacity: 1; }
+}
+
+@keyframes wave {
+  0%, 24%, 100% {
+    background-position: left top;
+  }
+
+  6%, 12%, 18% {
+    background-position: right top;
+  }
+
+  8%, 14%, 20% {
+    background-position: right bottom;
+  }
+
+  10%, 16% {
+    background-position: left bottom;
+  }
+}

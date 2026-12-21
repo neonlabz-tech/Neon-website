@@ -18,10 +18,13 @@ import {
   Smartphone,
   ShoppingBag,
   Palette,
+  GraduationCap,
+  UtensilsCrossed,
 } from "lucide-react";
 import {
   MAIN_NAV_LINKS,
   NAV_FEATURED_SERVICES,
+  NAV_PRODUCTS,
   ROUTES,
 } from "@/constants/navigation";
 import { BrandLogo } from "@/components/ui/BrandLogo";
@@ -43,6 +46,11 @@ const SERVICE_DROPDOWN_ICONS = {
   palette: Palette,
 } as const;
 
+const PRODUCT_DROPDOWN_ICONS = {
+  graduationCap: GraduationCap,
+  utensils: UtensilsCrossed,
+} as const;
+
 export function Navbar() {
   const pathname = usePathname();
   if (pathname === "/admin" || pathname.startsWith("/admin/")) return null;
@@ -51,10 +59,13 @@ export function Navbar() {
 
 function PublicNavbar({ pathname }: { pathname: string }) {
   const headerRef = useRef<HTMLElement>(null);
+  const productsRef = useRef<HTMLDivElement>(null);
   const lastScrollYRef = useRef(0);
 
   const [openPath, setOpenPath] = useState<string | null>(null);
   const [servicesOpen, setServicesOpen] = useState(false);
+  const [productsOpen, setProductsOpen] = useState(false);
+  const [mobileProductsOpen, setMobileProductsOpen] = useState(false);
   const [scrollState, setScrollState] = useState<{
     hidden: boolean;
     overHero: boolean;
@@ -71,6 +82,8 @@ function PublicNavbar({ pathname }: { pathname: string }) {
   const closeAllMenus = useCallback(() => {
     setOpenPath(null);
     setServicesOpen(false);
+    setProductsOpen(false);
+    setMobileProductsOpen(false);
   }, []);
 
   useEffect(() => {
@@ -158,6 +171,30 @@ function PublicNavbar({ pathname }: { pathname: string }) {
     };
   }, [mobileOpen, closeAllMenus]);
 
+  useEffect(() => {
+    if (!productsOpen) return;
+
+    const onMouseDown = (e: MouseEvent) => {
+      if (
+        productsRef.current &&
+        !productsRef.current.contains(e.target as Node)
+      ) {
+        setProductsOpen(false);
+      }
+    };
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setProductsOpen(false);
+    };
+
+    window.addEventListener("mousedown", onMouseDown);
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("mousedown", onMouseDown);
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [productsOpen]);
+
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/";
     return pathname === href || pathname.startsWith(`${href}/`);
@@ -193,6 +230,83 @@ function PublicNavbar({ pathname }: { pathname: string }) {
             {MAIN_NAV_LINKS.map((item) => {
               const Icon = ICONS[item.iconName];
               const active = isActive(item.href);
+
+              if (item.iconName === "products") {
+                return (
+                  <div
+                    key={item.href}
+                    ref={productsRef}
+                    className="relative"
+                    onMouseEnter={() => setProductsOpen(true)}
+                    onMouseLeave={() => setProductsOpen(false)}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setProductsOpen((prev) => !prev)}
+                      aria-expanded={productsOpen}
+                      aria-haspopup="true"
+                      className={`relative inline-flex cursor-pointer items-center gap-2 rounded-full px-4 py-2 text-[13px] font-medium transition-all duration-200 ${
+                        active
+                          ? "ios-glass-tab-active text-[#4f28c9] dark:text-white"
+                          : "border border-transparent text-[#474269] hover:bg-[#0f0b24]/[0.05] hover:text-[#0f0b24] dark:text-white/90 dark:hover:bg-white/10 dark:hover:text-white"
+                      }`}
+                    >
+                      <Icon
+                        className={`h-3.5 w-3.5 ${
+                          active
+                            ? "text-[#6d3fea] dark:text-[#d7c9ff]"
+                            : "text-[#645e8a] dark:text-white/75"
+                        }`}
+                      />
+                      <span>{item.label}</span>
+                      <ChevronDown
+                        className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                          productsOpen ? "rotate-180" : ""
+                        }`}
+                      />
+                    </button>
+
+                    <div
+                      className={`absolute top-full left-1/2 w-[320px] -translate-x-1/2 pt-3 transition-all duration-200 ${
+                        productsOpen
+                          ? "pointer-events-auto translate-y-0 opacity-100"
+                          : "pointer-events-none -translate-y-1 opacity-0"
+                      }`}
+                    >
+                      <div className="rounded-2xl border border-[#0f0b24]/10 bg-white/95 p-2 shadow-[0_24px_60px_-16px_rgba(15,11,36,0.22)] backdrop-blur-2xl dark:border-white/15 dark:bg-[#120d31]/95 dark:shadow-[0_24px_60px_-16px_rgba(0,0,0,0.65)]">
+                        <div className="flex flex-col gap-1">
+                          {NAV_PRODUCTS.map((prod) => {
+                            const ProdIcon =
+                              PRODUCT_DROPDOWN_ICONS[prod.iconName];
+                            return (
+                              <a
+                                key={prod.href}
+                                href={prod.href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={closeAllMenus}
+                                className="group flex items-start gap-3 rounded-xl p-2.5 transition-colors hover:bg-[#6d3fea]/[0.07] dark:hover:bg-white/[0.08]"
+                              >
+                                <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#6d3fea]/20 bg-[#6d3fea]/10 text-[#6d3fea] transition-colors group-hover:bg-[#6d3fea] group-hover:text-white dark:border-white/15 dark:bg-white/10 dark:text-[#d7c9ff] dark:group-hover:bg-[#6d3fea] dark:group-hover:text-white">
+                                  <ProdIcon className="h-4 w-4" />
+                                </span>
+                                <span className="min-w-0">
+                                  <span className="block text-[13px] font-semibold text-[#0f0b24] transition-colors group-hover:text-[#5b2ee0] dark:text-white dark:group-hover:text-[#d7c9ff]">
+                                    {prod.title}
+                                  </span>
+                                  <span className="block truncate text-xs text-[#645e8a] dark:text-white/65">
+                                    {prod.description}
+                                  </span>
+                                </span>
+                              </a>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                );
+              }
 
               if (item.href === ROUTES.services) {
                 return (
@@ -348,6 +462,55 @@ function PublicNavbar({ pathname }: { pathname: string }) {
               {MAIN_NAV_LINKS.map((item) => {
                 const Icon = ICONS[item.iconName];
                 const active = isActive(item.href);
+
+                if (item.iconName === "products") {
+                  return (
+                    <div key={item.href} className="flex flex-col gap-1">
+                      <button
+                        type="button"
+                        onClick={() => setMobileProductsOpen((prev) => !prev)}
+                        aria-expanded={mobileProductsOpen}
+                        className={`flex w-full cursor-pointer items-center justify-between rounded-xl px-4 py-3 text-sm font-medium transition-all ${
+                          active
+                            ? "ios-glass-tab-active text-[#4f28c9] dark:text-white"
+                            : "text-[#0f0b24] hover:bg-[#0f0b24]/[0.05] hover:text-[#0f0b24] dark:text-white/95 dark:hover:bg-white/10 dark:hover:text-white"
+                        }`}
+                      >
+                        <span className="flex items-center gap-3">
+                          <Icon className="h-4 w-4 text-[#6d3fea] dark:text-[#c3b0fa]" />
+                          <span>{item.label}</span>
+                        </span>
+                        <ChevronDown
+                          className={`h-4 w-4 transition-transform duration-200 ${
+                            mobileProductsOpen ? "rotate-180" : ""
+                          }`}
+                        />
+                      </button>
+
+                      {mobileProductsOpen ? (
+                        <div className="flex flex-col gap-1 pl-4">
+                          {NAV_PRODUCTS.map((prod) => {
+                            const ProdIcon =
+                              PRODUCT_DROPDOWN_ICONS[prod.iconName];
+                            return (
+                              <a
+                                key={prod.href}
+                                href={prod.href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={closeAllMenus}
+                                className="flex items-center gap-3 rounded-xl px-4 py-2.5 text-sm font-medium text-[#474269] transition-all hover:bg-[#0f0b24]/[0.05] hover:text-[#0f0b24] dark:text-white/85 dark:hover:bg-white/10 dark:hover:text-white"
+                              >
+                                <ProdIcon className="h-4 w-4 text-[#6d3fea] dark:text-[#c3b0fa]" />
+                                <span>{prod.title}</span>
+                              </a>
+                            );
+                          })}
+                        </div>
+                      ) : null}
+                    </div>
+                  );
+                }
 
                 return (
                   <Link
