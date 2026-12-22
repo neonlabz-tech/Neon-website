@@ -2,9 +2,6 @@ export const ROUTES = {
   home: "/",
   about: "/about",
   services: "/services",
-  products: "/products",
-  eduflow: "/products/eduflow",
-  suvaiMenu: "/products/suvai-menu",
   portfolio: "/portfolio",
   blog: "/blog",
   contact: "/contact",
@@ -15,10 +12,25 @@ export const ROUTES = {
 export const MAIN_NAV_LINKS = [
   { label: "Home", href: ROUTES.home, iconName: "home" },
   { label: "About", href: ROUTES.about, iconName: "sparkles" },
+  { label: "Products", href: "#products", iconName: "products" },
   { label: "Services", href: ROUTES.services, iconName: "services" },
-  // { label: "Products", href: ROUTES.products, iconName: "products" },
   { label: "Portfolio", href: ROUTES.portfolio, iconName: "folder" },
   // { label: "Insights", href: ROUTES.blog, iconName: "book" },
+] as const;
+
+export const NAV_PRODUCTS = [
+  {
+    title: "Tudy",
+    description: "Tuition management software for institutes",
+    href: "https://tudy.lk",
+    iconName: "graduationCap",
+  },
+  {
+    title: "Suvai Menu",
+    description: "QR digital menu & table ordering for restaurants",
+    href: "https://suvaimenu.com",
+    iconName: "utensils",
+  },
 ] as const;
 
 export const NAV_FEATURED_SERVICES = [
