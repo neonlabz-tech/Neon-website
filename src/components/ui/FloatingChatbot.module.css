@@ -1,6 +1,18 @@
+.avatar,
 .mascot {
   background-image: url("/images/brand/neon-chatbot-wave.png");
   background-repeat: no-repeat;
+}
+
+.avatar {
+  display: block;
+  width: 94%;
+  aspect-ratio: 1.5;
+  background-size: 368% auto;
+  background-position: 15.7% 1.5%;
+}
+
+.mascot {
   background-position: left top;
   background-size: 200% 200%;
 }
@@ -35,7 +47,7 @@
     position: absolute;
     width: 7%;
     height: 8.5%;
-    transform: translate(-50%, -50%) rotate(-5deg);
+    transform: translate(-50%, -50%);
     border-radius: 45%;
     background: #191535;
     box-shadow: 0 0 3px #191535;
@@ -49,13 +61,13 @@
   }
 
   .mascot::before {
-    top: 28.8%;
-    left: 43.6%;
+    top: 25.2%;
+    left: 42.3%;
   }
 
   .mascot::after {
-    top: 27.1%;
-    left: 60.2%;
+    top: 25.2%;
+    left: 57.9%;
   }
 }
 

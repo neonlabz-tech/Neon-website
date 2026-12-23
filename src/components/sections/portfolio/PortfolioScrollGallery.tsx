@@ -333,13 +333,20 @@ export function PortfolioScrollGallery() {
                       index % STACK_BACKING_CLASSES.length
                     ];
 
+                  const isOddLastCard =
+                    ITEM_COUNT % 2 === 1 && index === ITEM_COUNT - 1;
+
                   return (
                     <div
                       key={item.slug}
                       ref={(el) => {
                         slotRefs.current[index] = el;
                       }}
-                      className="relative will-change-transform"
+                      className={`relative will-change-transform ${
+                        isOddLastCard
+                          ? "md:col-span-2 md:mx-auto md:w-[calc(50%-0.75rem)]"
+                          : ""
+                      }`}
                     >
                       <article
                         id={item.slug}
@@ -385,18 +392,22 @@ export function PortfolioScrollGallery() {
                               <div className="flex min-w-0 flex-wrap items-center gap-2.5 sm:gap-3">
                                 <div
                                   className={`relative h-10 w-10 shrink-0 overflow-hidden rounded-xl border border-white/80 shadow-sm sm:h-12 sm:w-12 sm:rounded-2xl ${
-                                    item.liveUrl ? "bg-white/60" : "bg-[#050217]"
+                                    item.icon || item.liveUrl
+                                      ? "bg-white/80"
+                                      : "bg-[#050217]"
                                   }`}
                                 >
                                   <Image
-                                    src={item.image}
+                                    src={item.icon || item.image}
                                     alt={item.title}
                                     fill
                                     sizes="(max-width: 640px) 40px, 48px"
                                     className={`transition-transform duration-500 group-hover:scale-105 ${
-                                      item.liveUrl
-                                        ? "object-cover object-top"
-                                        : "object-contain p-1"
+                                      item.icon
+                                        ? "object-contain p-1.5"
+                                        : item.liveUrl
+                                          ? "object-cover object-top"
+                                          : "object-contain p-1"
                                     }`}
                                   />
                                 </div>

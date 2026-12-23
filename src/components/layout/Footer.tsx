@@ -201,7 +201,7 @@ export function Footer() {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-2">
+          <div className="flex flex-wrap items-center justify-center gap-2 pr-20 sm:pr-24">
             {COMPANY_INFO.socials.map((social) => (
               <a
                 key={social.name}

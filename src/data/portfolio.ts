@@ -11,6 +11,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     overview:
       "Engineered a high-volume wholesale and retail e-commerce platform for RKF Distributors (Pvt) Ltd in Jaffna, Sri Lanka - serving everyday household shoppers and bulk retail buyers across toys, party supplies, home & kitchen, stationery, and electronics with tiered wholesale savings, deal countdown timers, and island-wide delivery.",
     image: "/images/portfolio/rkf-distributors-hero.png",
+    icon: "/images/portfolio/icons/rkf-distributors.png",
     liveUrl: "https://www.rkfdistributors.lk/",
     whatWeDid: [
       "Architected a Next.js storefront featuring a full-width hero slider, All Categories mega menu, category carousels, and live search drawer",
@@ -39,6 +40,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     overview:
       "Designed and engineered the digital platform for Techna Technical Institute in Jaffna, Sri Lanka - presenting G.C.E. Advanced Level Technology stream programs across 7 core subjects alongside top achiever showcases, student testimonials, and streamlined online registration & WhatsApp support.",
     image: "/images/portfolio/techna-hero.png",
+    icon: "/images/portfolio/icons/techna-technical-institute.png",
     liveUrl: "https://www.techna.lk/",
     whatWeDid: [
       "Built a dynamic academic web platform with dedicated Home, Subjects, Contact, Login, and Student Registration flows",
@@ -67,6 +69,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     overview:
       "Designed and developed the direct-to-consumer e-commerce platform for Magnify Creations in Sri Lanka, allowing customers to turn cherished photographs into vibrant custom fridge magnets and magnetic frame sets through an approachable Shop, Gallery, and streamlined checkout flow.",
     image: "/images/portfolio/magnify-creations-hero.png",
+    icon: "/images/portfolio/icons/magnify-creations.png",
     liveUrl: "https://www.magnifycreation.lk/",
     whatWeDid: [
       "Built a fast, mobile-first Next.js e-commerce storefront with dedicated Shop, Gallery, Cart, Login, and Register flows",
@@ -95,6 +98,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     overview:
       "Created an inviting digital storefront for Eva Glowing Skin in Jaffna, Sri Lanka - helping beauty shoppers browse by skin type (Dry, Normal, Oily, Combination, Brightening, and Acne) and order curated multi-step skincare bundles effortlessly via pre-filled WhatsApp checkout.",
     image: "/images/portfolio/eva-glowing-skin-hero.png",
+    icon: "/images/portfolio/icons/eva-glowing-skin.png",
     liveUrl: "https://www.evaglowingskin.com/",
     whatWeDid: [
       "Crafted a soft blush-and-terracotta visual identity with full-bleed hero slides and intuitive skin-type category browsing",
@@ -123,6 +127,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     overview:
       "Designed an editorial, luxury web presence for Jenthu Nail & Bridal Studio in Kokuvil, Jaffna - presenting signature bridal makeup, graduation styling, guest makeup, hairstyling, and nail artistry alongside instant WhatsApp booking and interactive client enquiry forms.",
     image: "/images/portfolio/jenthu-nail-bridal-hero.png",
+    icon: "/images/portfolio/icons/jenthu-nail-and-bridal.png",
     liveUrl: "https://www.jenthunailandbridal.com/",
     whatWeDid: [
       "Established a refined editorial typography system paired with rose-magenta accents and soft ivory surfaces",
@@ -151,6 +156,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     overview:
       "Built a modern subscription marketplace and digital asset library for Templateza, uniting a dark navy interactive hero showcase with 15+ creative template categories, tiered monthly membership plans (Starter, Pro, and Unlimited), customer account management, licensing documentation, and a design blog.",
     image: "/images/portfolio/templateza-hero.png",
+    icon: "/images/portfolio/icons/templateza.png",
     liveUrl: "https://www.templateza.com/",
     whatWeDid: [
       "Architected a structured multi-category catalog covering 15+ design niches from Branding Kits to App UI and Print",
@@ -179,6 +185,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     overview:
       "Crafted a warm, dignified digital platform for Ceylon Thamizhachi (Pvt) Ltd to showcase one-day vocational masterclasses across Sri Lanka - highlighting 750+ seminar participants across 7 districts alongside arched event galleries, upcoming workshop sliders, and district-based WhatsApp & form registrations.",
     image: "/images/portfolio/ceylon-thamizhachi-hero.png",
+    icon: "/images/portfolio/icons/ceylon-thamizhachi.png",
     liveUrl: "https://www.ceylonthamizhachi.com/",
     whatWeDid: [
       "Designed an emerald, crimson, and warm ivory visual language featuring custom arched photography frames",

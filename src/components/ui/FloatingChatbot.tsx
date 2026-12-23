@@ -1,14 +1,11 @@
 "use client";
 
 import React, { useEffect, useRef, useState, type FormEvent } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { RotateCcw, Send, Sparkles, X } from "lucide-react";
 import { COMPANY_INFO, FAQS } from "@/data/company";
 import { ROUTES } from "@/constants/navigation";
 import styles from "./FloatingChatbot.module.css";
-
-const avatar = "/images/brand/neon-chatbot-avatar.png";
 
 interface ChatMessage {
   id: string;
@@ -182,7 +179,7 @@ export function FloatingChatbot() {
           <div className="flex items-center justify-between gap-3 bg-gradient-to-r from-[#4f28c9] via-[#6d3fea] to-[#8c2bff] px-4 py-3.5 text-white">
             <div className="flex items-center gap-2.5">
               <span className="flex size-9 items-center justify-center rounded-full bg-white/15 ring-1 ring-white/25">
-                <Image src={avatar} alt="" width={34} height={34} className="size-[34px] object-contain" />
+                <span aria-hidden="true" className={styles.avatar} />
               </span>
               <div>
                 <h2 className="text-sm font-semibold tracking-[-0.01em]">
@@ -304,7 +301,7 @@ export function FloatingChatbot() {
         }`}
       >
         {isOpen ? (
-          <Image src={avatar} alt="" width={56} height={56} className="size-[92%] object-contain" />
+          <span aria-hidden="true" className={styles.avatar} />
         ) : (
           <>
             <span aria-hidden="true" className="pointer-events-none absolute inset-x-5 bottom-3 h-5 rounded-full bg-[#713eff]/55 blur-lg" />
