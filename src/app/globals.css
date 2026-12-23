@@ -1058,19 +1058,19 @@
 .ios-liquid-glass-text {
   display: inline-block;
   background: linear-gradient(
-    180deg,
-    rgba(167, 139, 250, 0.78) 0%,
-    rgba(109, 63, 234, 0.92) 44%,
-    rgba(196, 181, 253, 0.62) 52%,
-    rgba(124, 58, 237, 0.88) 100%
+    135deg,
+    #140836 0%,
+    #2e1065 38%,
+    #5b21b6 72%,
+    #7c3aed 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  -webkit-text-stroke: 0.6px rgba(255, 255, 255, 0.7);
+  -webkit-text-stroke: 0.4px rgba(255, 255, 255, 0.35);
   filter:
-    drop-shadow(0 1px 0 rgba(255, 255, 255, 0.85))
-    drop-shadow(0 8px 20px rgba(109, 63, 234, 0.22));
+    drop-shadow(0 1px 0 rgba(255, 255, 255, 0.65))
+    drop-shadow(0 8px 18px rgba(46, 16, 101, 0.18));
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -58,6 +58,7 @@ export interface PortfolioItem {
   tagline: string;
   overview: string;
   image: string;
+  icon?: string;
   liveUrl?: string;
   whatWeDid: string[];
   results: string[];
